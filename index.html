@@ -76,6 +76,18 @@ footer .cr{grid-column:1/-1;border-top:1px solid #ffffff1c;padding-top:16px}
 .box h3{font-size:14px;color:var(--m);font-weight:500}
 .hero h1 em{color:var(--y)!important;background:none!important;-webkit-text-fill-color:var(--y)}
 .wy{background-color:var(--k)!important;color:#fff}
+
+#pd{position:fixed;inset:0;background:#000b;display:none;z-index:60;overflow:auto;padding:16px}#pd.on{display:block}
+.pdb{background:#fff;max-width:900px;margin:20px auto;border-radius:24px;display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px;position:relative}
+.pdx{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--k);color:#fff;font-size:18px;cursor:pointer;z-index:2}
+.gm{aspect-ratio:1/1;border-radius:18px;background:linear-gradient(160deg,#f6f3e9,#ece7d6) center/contain no-repeat;display:grid;place-items:center;font-size:120px;position:relative}
+.gn{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:18px;cursor:pointer}.gn.l{left:10px}.gn.r{right:10px}
+.gt{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
+.gt button{flex:none;width:64px;height:64px;border-radius:12px;border:2px solid var(--l);background:#f1ede0 center/cover no-repeat;cursor:pointer;font-size:26px;padding:0}.gt button.on{border-color:var(--y)}
+.pdi h2{font-size:24px;margin:6px 0 4px}.pdi .pr{font-size:26px}.pdi p{color:var(--m);margin:10px 0}
+.qr{display:flex;align-items:center;gap:10px;margin:14px 0}.qr button{width:36px;height:36px;border-radius:10px;border:1px solid var(--l);background:var(--bg);font-size:18px;cursor:pointer}
+.card{cursor:pointer}
+@media(max-width:760px){.pdb{grid-template-columns:1fr;padding:16px;margin:8px auto}.gm{font-size:90px}}
 </style></head><body>
 <div class="top"><div class="w"><span><b>♛</b> Dream Big • Shop Smart • Live Better</span><span id="tp"></span></div></div>
 <header><div class="w mh"><a class="lg" href="#"><i>AS</i><div><b>AS MART</b><small>অনলাইন শপ</small></div></a>
@@ -101,6 +113,11 @@ footer .cr{grid-column:1/-1;border-top:1px solid #ffffff1c;padding-top:16px}
 <p class="empty">টাকা পাঠানোর পর ট্রানজেকশন আইডি WhatsApp-এ জানান।</p></div>
 <footer><div class="w"><div><div class="lgt">AS MART</div>স্মার্ট কেনাকাটা, সুখী জীবনের শুরু এখানেই।</div><div><b>যোগাযোগ</b><br><span id="f1"></span><br><span id="f2"></span></div><div><b>লিংক</b><br><a href="#shop" style="color:inherit">সব পণ্য</a><br><a href="#pay" style="color:inherit">পেমেন্ট</a></div><div class="cr">© 2026 AS MART. সব অধিকার সংরক্ষিত।</div></div></footer>
 <a class="wa" id="wa" href="#" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
+<div id="pd" role="dialog" aria-label="পণ্যের বিবরণ"><div class="pdb"><button class="pdx" id="pdx" aria-label="বন্ধ">✕</button>
+<div><div class="gm" id="gm"><button class="gn l" id="gl" aria-label="আগের ছবি">‹</button><button class="gn r" id="gr2" aria-label="পরের ছবি">›</button></div><div class="gt" id="gt"></div></div>
+<div class="pdi"><small id="pc" style="color:var(--m)"></small><h2 id="pnm"></h2><div class="pr" id="pp"></div><p id="pdsc"></p><small id="pu" style="color:var(--m)"></small>
+<div class="qr"><button id="qm" aria-label="কমান">−</button><b id="qn">১</b><button id="qp" aria-label="বাড়ান">+</button></div>
+<button class="btn" id="pa" style="border:0;cursor:pointer;font:700 16px 'Hind Siliguri',sans-serif;width:100%">🛒 কার্টে রাখুন</button></div></div></div>
 <div id="dr"><div id="pn" role="dialog" aria-label="কার্ট"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">আপনার কার্ট</h3><button class="cp" id="x">বন্ধ</button></div><div id="li"></div><div class="tot"><span>মোট</span><span id="tt">৳০</span></div>
 <input id="nm" placeholder="আপনার নাম" autocomplete="name"><input id="mb" placeholder="মোবাইল নম্বর" inputmode="tel" autocomplete="tel"><textarea id="ad" rows="2" placeholder="ডেলিভারির ঠিকানা"></textarea>
 <button class="btn" id="go" style="border:0;cursor:pointer;font:700 16px 'Hind Siliguri',sans-serif">WhatsApp-এ অর্ডার পাঠান</button><small id="er" style="color:#b42318"></small></div></div>
@@ -119,6 +136,24 @@ var so="";
 function cats(){document.querySelectorAll(".bt").forEach(function(b){b.classList.toggle("on",cat===b.dataset.c);b.onclick=function(){cat=(cat===b.dataset.c?"":b.dataset.c);cats();grid();$("shop").scrollIntoView({behavior:"smooth"})}})}
 $("so").onchange=function(){so=this.value;grid()};
 $("q").oninput=function(){qs=this.value.trim().toLowerCase();grid()};
+
+var cur=null,gi=0,gq=1;
+function imgsOf(p){var a=(p.imgs&&p.imgs.length?p.imgs:(p.img?[p.img]:[])).slice(0,5);return a}
+function showG(){var a=imgsOf(cur),m=$("gm");
+ m.style.backgroundImage=a.length?"url('"+a[gi].replace(/'/g,"%27")+"')":"none";
+ Array.prototype.forEach.call(m.childNodes,function(n){if(n.nodeType===3)m.removeChild(n)});
+ if(!a.length)m.insertBefore(document.createTextNode(cur.icon||"🛍"),m.firstChild);
+ $("gl").style.display=$("gr2").style.display=a.length>1?"block":"none";
+ var t=$("gt");t.innerHTML="";a.forEach(function(u,i){var b=document.createElement("button");b.style.backgroundImage="url('"+u.replace(/'/g,"%27")+"')";b.className=i===gi?"on":"";b.setAttribute("aria-label","ছবি "+bn(i+1));b.onclick=function(){gi=i;showG()};t.appendChild(b)})}
+function openP(p){cur=p;gi=0;gq=1;$("pc").textContent=p.c;$("pnm").textContent=p.n;
+ var pp=$("pp");pp.innerHTML="";if(p.o>p.p){var s=document.createElement("s");s.textContent="৳"+bn(p.o);pp.appendChild(s)}pp.append("৳"+bn(p.p));
+ $("pdsc").textContent=p.d||"";$("pdsc").style.display=p.d?"block":"none";$("pu").textContent=p.u;$("qn").textContent=bn(1);showG();$("pd").classList.add("on")}
+$("pdx").onclick=function(){$("pd").classList.remove("on")};
+$("pd").onclick=function(e){if(e.target.id==="pd")$("pd").classList.remove("on")};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("pd").classList.remove("on");$("dr").classList.remove("on")}if($("pd").classList.contains("on")){var n=imgsOf(cur).length;if(n>1&&e.key==="ArrowRight"){gi=(gi+1)%n;showG()}if(n>1&&e.key==="ArrowLeft"){gi=(gi+n-1)%n;showG()}}});
+$("gl").onclick=function(){var n=imgsOf(cur).length;gi=(gi+n-1)%n;showG()};$("gr2").onclick=function(){var n=imgsOf(cur).length;gi=(gi+1)%n;showG()};
+$("qm").onclick=function(){if(gq>1)gq--;$("qn").textContent=bn(gq)};$("qp").onclick=function(){gq++;$("qn").textContent=bn(gq)};
+$("pa").onclick=function(){cart[cur.id]=(cart[cur.id]||0)+gq;save();draw();$("pd").classList.remove("on")};
 function grid(){var g=$("gr");g.innerHTML="";$("st").textContent=cat||"সব পণ্য";
  var L=A.products.filter(function(p){return(!cat||p.c===cat)&&(!qs||(p.n+" "+p.c).toLowerCase().indexOf(qs)>=0)});if(so==="a")L.sort(function(x,y){return x.p-y.p});if(so==="d")L.sort(function(x,y){return y.p-x.p});if(so==="o")L.sort(function(x,y){return((y.o||y.p)-y.p)/(y.o||y.p)-((x.o||x.p)-x.p)/(x.o||x.p)});
  if(!L.length){g.innerHTML='<p class="empty">কোনো পণ্য পাওয়া যায়নি।</p>';return}
@@ -130,7 +165,7 @@ function grid(){var g=$("gr");g.innerHTML="";$("st").textContent=cat||"সব �
   var c=document.createElement("div");c.className="cd";var n=document.createElement("b");n.textContent=p.n;var u=document.createElement("small");u.textContent=p.u;
   var pr=document.createElement("div");pr.className="pr";if(p.o>p.p){var s=document.createElement("s");s.textContent="৳"+bn(p.o);pr.appendChild(s)}pr.append("৳"+bn(p.p));
   var a=document.createElement("button");a.className="add";a.textContent="🛒 কার্টে রাখুন";a.onclick=function(){cart[p.id]=(cart[p.id]||0)+1;save();draw()};
-  c.append(n,u,pr,a);d.appendChild(c);g.appendChild(d)})}
+  c.append(n,u,pr,a);d.appendChild(c);d.onclick=function(){openP(p)};a.onclick=function(e){e.stopPropagation();cart[p.id]=(cart[p.id]||0)+1;save();draw()};g.appendChild(d)})}
 function byId(i){return A.products.filter(function(p){return String(p.id)===String(i)})[0]}
 function draw(){var k=Object.keys(cart).filter(function(i){return byId(i)&&cart[i]>0}),n=0,t=0,L=$("li");L.innerHTML="";
  if(!k.length)L.innerHTML='<p class="empty">কার্ট খালি।</p>';

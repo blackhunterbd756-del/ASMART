@@ -1,3 +1,4 @@
+// imgs:["images/a1.jpg","images/a2.jpg"] — একটা পণ্যে সর্বোচ্চ ৫টা ছবি; d = ছোট বিবরণ।
 // পণ্য এখানে বদলান। img = ছবির লিংক বা ফাইল (খালি থাকলে আইকন দেখাবে)। o = আগের দাম (ছাড় দেখাতে)। sample:true = "নমুনা" লেখা।
 window.ASM={
  name:"AS MART",tag:"স্মার্ট কেনাকাটা, সুখী জীবনের শুরু এখানেই!",
@@ -6,7 +7,7 @@ window.ASM={
  banner:"", // হিরোর ডানের ছবি (যেমন "images/banner.png")
  cats:[["ইলেকট্রনিক্স","🎧"],["পোশাক","👕"]],
  products:[
-  {id:1,n:"TWS Wireless Earbuds",c:"ইলেকট্রনিক্স",p:1199,o:2000,u:"১ পিস",icon:"🎧",img:"",sample:true},
+  {id:1,n:"TWS Wireless Earbuds",c:"ইলেকট্রনিক্স",p:1199,o:2000,u:"১ পিস",icon:"🎧",img:"",imgs:[],d:"নমুনা বিবরণ: এখানে পণ্যের মান, রং ও সাইজ লিখুন।",sample:true},
   {id:2,n:"Smart Watch",c:"ইলেকট্রনিক্স",p:2299,o:3500,u:"১ পিস",icon:"⌚",img:"",sample:true},
   {id:3,n:"Power Bank 10000mAh",c:"ইলেকট্রনিক্স",p:1250,o:1600,u:"১ পিস",icon:"🔋",img:"",sample:true},
   {id:4,n:"Bluetooth Speaker",c:"ইলেকট্রনিক্স",p:999,o:1400,u:"১ পিস",icon:"🔊",img:"",sample:true},
