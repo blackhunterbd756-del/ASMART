@@ -1,0 +1,89 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>AS MART – অ্যাডমিন</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://prpzuxywmndbgbzklkdz.supabase.co; base-uri 'self'; form-action 'none'">
+<style>
+:root{--k:#0b0b0c;--y:#e8b923;--bg:#f4f2ec;--c:#fff;--t:#141414;--m:#6b6b66;--l:#e3dfd2;--r:#c8312b;--g:#1a7f45}
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.5}
+.w{max-width:760px;margin:auto;padding:0 14px 90px}
+header{background:var(--k);color:#fff;padding:14px 0;position:sticky;top:0;z-index:5}header .w{display:flex;align-items:center;gap:10px;padding-bottom:0}header b{color:var(--y);font-size:19px}.sp{flex:1}
+.card{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:16px;margin:14px 0}
+h2{font-size:18px;margin:0 0 10px}label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--l);border-radius:10px;font:inherit;background:#fff;color:var(--t)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--y);color:#111;border:0;border-radius:10px;padding:11px 18px;font:700 15px inherit;font-family:inherit;cursor:pointer}.btn.d{background:var(--k);color:#fff}.btn.x{background:#fbe9e7;color:var(--r)}.btn.s{padding:7px 12px;font-size:13px}
+.msg{padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14px}.ok{background:#e4f5ea;color:var(--g)}.er{background:#fdecea;color:var(--r)}
+.pi{border:1px solid var(--l);border-radius:14px;padding:12px;margin:10px 0;background:#fcfbf8}
+.pt{display:flex;gap:10px;align-items:center;cursor:pointer}.pt .th{width:52px;height:52px;border-radius:10px;background:#eee center/cover;display:grid;place-items:center;font-size:24px;flex:none}.pt b{flex:1}
+.im{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.im div{position:relative;width:78px;height:78px;border-radius:10px;background:#eee center/cover;border:1px solid var(--l)}
+.im div button{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--r);color:#fff;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--l);padding:10px 14px;z-index:6}.bar .w{padding:0;display:flex;gap:10px;align-items:center}
+.hid{display:none}small{color:var(--m)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px}.chk input{width:auto}
+</style></head><body>
+<header><div class="w"><b>AS MART</b><span>অ্যাডমিন</span><div class="sp"></div><button class="btn s d" id="lo" hidden>লগআউট</button></div></header>
+<div class="w">
+<div class="card" id="lg"><h2>লগইন</h2><p style="margin:0 0 8px;color:var(--m)">শুধু দোকানের মালিক/অ্যাডমিন ঢুকতে পারবেন।</p>
+<label for="em">ইমেইল</label><input id="em" type="email" autocomplete="username"><label for="pw">পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password">
+<p><button class="btn" id="li">লগইন করুন</button></p><div id="le"></div></div>
+<div id="ap" class="hid">
+<div id="st"></div>
+<div class="card"><h2>দোকানের তথ্য</h2>
+<label>লোগো (বর্গাকার ছবি ভালো)</label><div style="display:flex;gap:10px;align-items:center"><div class="pt"><div class="th" id="lgp"></div></div><input type="file" id="lgf" accept="image/*"></div>
+<div class="row"><div><label for="s_name">দোকানের নাম</label><input id="s_name"></div><div><label for="s_tag">স্লোগান</label><input id="s_tag"></div></div>
+<div class="row"><div><label for="s_phone">ফোন / WhatsApp</label><input id="s_phone" inputmode="tel"></div><div><label for="s_addr">এলাকা</label><input id="s_addr"></div></div>
+<div class="row"><div><label for="s_bk">বিকাশ নম্বর</label><input id="s_bk" inputmode="tel"></div><div><label for="s_ng">নগদ নম্বর</label><input id="s_ng" inputmode="tel"></div></div>
+<label for="s_hr">খোলার সময়</label><input id="s_hr"></div>
+<div class="card"><h2>বিভাগ</h2><small>নাম ও একটা ইমোজি (যেমন 📱)। মুছলে ওই বিভাগের পণ্য সব পণ্যে থাকবে।</small><div id="cl"></div><p><button class="btn s d" id="ca">+ নতুন বিভাগ</button></p></div>
+<div class="card"><h2>পণ্য <small id="pc"></small></h2><div id="pl"></div><p><button class="btn" id="pa">+ নতুন পণ্য যোগ করুন</button></p></div>
+</div></div>
+<div class="bar hid" id="bar"><div class="w"><button class="btn" id="sv" style="flex:1">💾 সেভ করুন</button><a href="index.html" target="_blank" class="btn d" style="text-decoration:none">সাইট দেখুন</a></div></div>
+<script src="products.js"></script>
+<script>
+(function(){var U="https://prpzuxywmndbgbzklkdz.supabase.co",K="sb_publishable_qkDMD8IJAXPePPVNjTLibg_AsE04g0P",T=null,D=null,$=function(i){return document.getElementById(i)};
+function H(j){var h={apikey:K};if(T)h.Authorization="Bearer "+T;if(j)h["Content-Type"]="application/json";return h}
+function msg(id,t,c){$(id).innerHTML="";if(!t)return;var d=document.createElement("div");d.className="msg "+(c||"ok");d.textContent=t;$(id).appendChild(d)}
+function chk(r){if(r.ok)return r;return r.text().then(function(t){var m="";try{m=JSON.parse(t).message||JSON.parse(t).msg||JSON.parse(t).error_description||""}catch(e){}throw new Error(m||("কোড "+r.status))})}
+try{var s0=JSON.parse(sessionStorage.getItem("asm_t")||"null");if(s0)T=s0}catch(e){}
+function show(on){$("lg").classList.toggle("hid",on);$("ap").classList.toggle("hid",!on);$("bar").classList.toggle("hid",!on);$("lo").hidden=!on}
+$("li").onclick=function(){msg("le","");var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;if(!em||!pw){msg("le","ইমেইল ও পাসওয়ার্ড দিন।","er");return}
+ fetch(U+"/auth/v1/token?grant_type=password",{method:"POST",headers:H(true),body:JSON.stringify({email:em,password:pw})}).then(function(r){if(r.status===400||r.status===401)throw new Error("ইমেইল বা পাসওয়ার্ড ভুল।");return chk(r)}).then(function(r){return r.json()}).then(function(j){T=j.access_token;try{sessionStorage.setItem("asm_t",JSON.stringify(T))}catch(e){}return init()}).catch(function(e){msg("le",e.message,"er")})};
+$("lo").onclick=function(){T=null;try{sessionStorage.removeItem("asm_t")}catch(e){}show(false)};
+function init(){return fetch(U+"/rest/v1/rpc/is_shop_admin",{method:"POST",headers:H(true),body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(ok){
+  if(ok!==true){T=null;try{sessionStorage.removeItem("asm_t")}catch(e){}throw new Error("এই অ্যাকাউন্টে দোকান বদলানোর অনুমতি নেই (অথবা SQL চালানো হয়নি)।")}
+  return fetch(U+"/rest/v1/asmart_site?key=eq.main&select=data",{headers:H()}).then(chk).then(function(r){return r.json()})}).then(function(j){
+  var d=(j&&j[0]&&j[0].data)||{};var A0=window.ASM||{},def={name:A0.name,tag:A0.tag,phone:A0.phone,address:A0.address,bkash:A0.bkash,nagad:A0.nagad,hours:A0.hours};D={settings:Object.assign({},def,d.settings||{}),cats:d.cats||JSON.parse(JSON.stringify(A0.cats||[])),products:d.products||JSON.parse(JSON.stringify(A0.products||[]))};
+  if(!d.products)window.ASM_FIRST=true;draw();show(true)})}
+function up(file,cb){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1000,w=img.width,h=img.height,k=Math.min(1,m/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+ c.toBlob(function(b){var n=Date.now().toString(36)+Math.random().toString(36).slice(2,7)+".jpg";fetch(U+"/storage/v1/object/asmart/"+n,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+T,"Content-Type":"image/jpeg"},body:b}).then(chk).then(function(){cb(null,U+"/storage/v1/object/public/asmart/"+n)}).catch(cb)},"image/jpeg",.84);URL.revokeObjectURL(u)};img.onerror=function(){cb(new Error("ছবি পড়া যায়নি"))};img.src=u}
+function bg(el,u){if(u)el.style.backgroundImage="url('"+u.replace(/'/g,"%27")+"')"}
+function input(v,ph,cls,fn,type){var i=document.createElement("input");i.value=v==null?"":v;if(ph)i.placeholder=ph;if(type)i.type=type;if(type==="number")i.inputMode="numeric";i.oninput=function(){fn(i.value)};return i}
+function lab(t){var l=document.createElement("label");l.textContent=t;return l}
+function draw(){var S=D.settings;$("s_name").value=S.name||"AS MART";$("s_tag").value=S.tag||"";$("s_phone").value=S.phone||"";$("s_addr").value=S.address||"";$("s_bk").value=S.bkash||"";$("s_ng").value=S.nagad||"";$("s_hr").value=S.hours||"";
+ var lp=$("lgp");lp.style.backgroundImage="";lp.textContent="AS";bg(lp,S.logo);if(S.logo)lp.textContent="";
+ var cl=$("cl");cl.innerHTML="";D.cats.forEach(function(c,i){var r=document.createElement("div");r.className="row";r.style.gridTemplateColumns="70px 1fr auto";r.style.margin="8px 0";r.appendChild(input(c[1],"",0,function(v){c[1]=v}));r.appendChild(input(c[0],"বিভাগের নাম",0,function(v){c[0]=v}));var x=document.createElement("button");x.className="btn x s";x.textContent="মুছুন";x.onclick=function(){D.cats.splice(i,1);draw()};r.appendChild(x);cl.appendChild(r)});
+ var pl=$("pl");pl.innerHTML="";$("pc").textContent="("+D.products.length+"টি)";
+ D.products.forEach(function(p,i){var it=document.createElement("div");it.className="pi";var t=document.createElement("div");t.className="pt";var th=document.createElement("div");th.className="th";var im=(p.imgs&&p.imgs[0])||p.img;if(im)bg(th,im);else th.textContent=p.icon||"🛍";var b=document.createElement("b");b.textContent=(p.n||"নতুন পণ্য")+" · ৳"+(p.p||0)+(p.out?" (স্টক শেষ)":"");t.append(th,b);
+  var body=document.createElement("div");body.className=p._o?"":"hid";t.onclick=function(){p._o=!p._o;body.className=p._o?"":"hid"};
+  body.appendChild(lab("পণ্যের নাম"));body.appendChild(input(p.n,"",0,function(v){p.n=v;b.textContent=(v||"নতুন পণ্য")+" · ৳"+(p.p||0)}));
+  var sel=document.createElement("select");D.cats.forEach(function(c){var o=document.createElement("option");o.value=c[0];o.textContent=c[0];if(c[0]===p.c)o.selected=true;sel.appendChild(o)});if(!p.c&&D.cats[0])p.c=D.cats[0][0];sel.onchange=function(){p.c=sel.value};body.appendChild(lab("বিভাগ"));body.appendChild(sel);
+  var r=document.createElement("div");r.className="row";var d1=document.createElement("div");d1.append(lab("এখনকার দাম (৳)"),input(p.p,"",0,function(v){p.p=Number(v)||0},"number"));var d2=document.createElement("div");d2.append(lab("আগের দাম (ছাড় দেখাতে, ঐচ্ছিক)"),input(p.o||"","",0,function(v){p.o=Number(v)||0},"number"));r.append(d1,d2);body.appendChild(r);
+  body.appendChild(lab("পরিমাণ (যেমন ১ পিস, ১ কেজি)"));body.appendChild(input(p.u,"১ পিস",0,function(v){p.u=v}));
+  body.appendChild(lab("বিবরণ"));var ta=document.createElement("textarea");ta.rows=3;ta.value=p.d||"";ta.oninput=function(){p.d=ta.value};body.appendChild(ta);
+  body.appendChild(lab("ছবি (সর্বোচ্চ ৫টা)"));var ims=document.createElement("div");ims.className="im";p.imgs=p.imgs||(p.img?[p.img]:[]);p.img="";
+  function dr(){ims.innerHTML="";p.imgs.forEach(function(u,k){var d=document.createElement("div");bg(d,u);var x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","ছবি মুছুন");x.onclick=function(){p.imgs.splice(k,1);dr()};d.appendChild(x);ims.appendChild(d)})}dr();body.appendChild(ims);
+  var f=document.createElement("input");f.type="file";f.accept="image/*";f.multiple=true;var fs=document.createElement("small");f.onchange=function(){var fl=Array.prototype.slice.call(f.files,0,5-p.imgs.length);if(!fl.length){fs.textContent="৫টার বেশি ছবি দেওয়া যাবে না।";return}fs.textContent="আপলোড হচ্ছে…";var n=0;fl.forEach(function(file){up(file,function(e,u){n++;if(e)fs.textContent="ব্যর্থ: "+e.message;else{p.imgs.push(u);dr();fs.textContent=n===fl.length?"✅ ছবি যোগ হয়েছে। এখন সেভ চাপুন।":"আপলোড হচ্ছে…"}})});f.value=""};body.append(f,fs);
+  var ck=document.createElement("label");ck.className="chk";var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!p.out;cb.onchange=function(){p.out=cb.checked;b.textContent=(p.n||"নতুন পণ্য")+" · ৳"+(p.p||0)+(p.out?" (স্টক শেষ)":"")};ck.append(cb,document.createTextNode("স্টক শেষ"));body.appendChild(ck);
+  var ck2=document.createElement("label");ck2.className="chk";var cb2=document.createElement("input");cb2.type="checkbox";cb2.checked=!!p.sample;cb2.onchange=function(){p.sample=cb2.checked};ck2.append(cb2,document.createTextNode("\"নমুনা\" লেখা দেখান (আসল পণ্যে টিক তুলে দিন)"));body.appendChild(ck2);
+  var del=document.createElement("button");del.className="btn x s";del.style.marginTop="12px";del.textContent="এই পণ্য মুছুন";del.onclick=function(){if(del.dataset.s){D.products.splice(i,1);draw()}else{del.dataset.s=1;del.textContent="নিশ্চিত? আবার চাপুন"}};body.appendChild(del);
+  it.append(t,body);pl.appendChild(it)})}
+$("pa").onclick=function(){D.products.unshift({id:Date.now(),n:"",c:(D.cats[0]||[""])[0],p:0,o:0,u:"১ পিস",d:"",imgs:[],icon:"🛍",_o:true});draw()};
+$("ca").onclick=function(){D.cats.push(["নতুন বিভাগ","🛍"]);draw()};
+$("lgf").onchange=function(){var f=this.files[0];if(!f)return;msg("st","লোগো আপলোড হচ্ছে…");up(f,function(e,u){if(e){msg("st","ব্যর্থ: "+e.message,"er");return}D.settings.logo=u;draw();msg("st","✅ লোগো যোগ হয়েছে। এখন সেভ চাপুন।")})};
+function bind(id,k){$(id).oninput=function(){D.settings[k]=this.value.trim()}}
+[["s_name","name"],["s_tag","tag"],["s_phone","phone"],["s_addr","address"],["s_bk","bkash"],["s_ng","nagad"],["s_hr","hours"]].forEach(function(a){bind(a[0],a[1])});
+$("sv").onclick=function(){var out={settings:D.settings,cats:D.cats.filter(function(c){return c[0]}),products:D.products.map(function(p){var q=Object.assign({},p);delete q._o;q.imgs=(q.imgs||[]).slice(0,5);return q})};
+ $("sv").disabled=true;msg("st","সেভ হচ্ছে…");
+ fetch(U+"/rest/v1/asmart_site?on_conflict=key",{method:"POST",headers:Object.assign(H(true),{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"main",data:out,updated_at:new Date().toISOString()})}).then(chk).then(function(){msg("st","✅ সেভ হয়েছে। সাইটে ১ মিনিটের মধ্যে দেখা যাবে (রিফ্রেশ করুন)।")}).catch(function(e){msg("st","সেভ হয়নি: "+e.message,"er")}).then(function(){$("sv").disabled=false;window.scrollTo(0,0)})};
+if(T)init().catch(function(){show(false)});
+})();
+</script></body></html>
