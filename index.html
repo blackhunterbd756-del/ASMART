@@ -48,7 +48,7 @@ nav a{white-space:nowrap;text-decoration:none;color:var(--t);font-weight:500;pad
 .card:hover{transform:translateY(-5px);box-shadow:var(--sh);border-color:#e3d9b4}
 .ph{aspect-ratio:1/1;border-radius:14px;background:linear-gradient(160deg,#f6f3e9,#ece7d6) center/contain no-repeat;display:grid;place-items:center;font-size:68px;transition:.3s}.card:hover .ph{transform:scale(1.03)}
 .off{position:absolute;top:18px;left:18px;background:var(--r);color:#fff;font:700 12px Sora,sans-serif;padding:3px 10px;border-radius:99px}
-.tag{position:absolute;top:18px;right:18px;background:#0009;color:#fff;font-size:11px;padding:2px 9px;border-radius:99px}
+.tag{position:absolute;top:18px;left:72px;background:#0009;color:#fff;font-size:11px;padding:2px 9px;border-radius:99px}
 .cd{display:flex;flex-direction:column;gap:2px;margin-top:10px;flex:1}.cd b{font-weight:600;line-height:1.3}.cd small{color:var(--m)}
 .pr{font-weight:700;font-size:18px;color:var(--t);margin:4px 0 8px}.pr s{color:var(--m);font-size:13px;font-weight:400;margin-right:6px}
 .add{margin-top:auto;border:0;background:var(--k);color:#fff;border-radius:12px;padding:10px;font:600 14px "Hind Siliguri",sans-serif;cursor:pointer;transition:.2s}.add[disabled]{background:#cfcabb;color:#6b6b66;cursor:not-allowed}.add:hover:not([disabled]){background:var(--y);color:#111}
@@ -67,7 +67,7 @@ footer .cr{grid-column:1/-1;border-top:1px solid #ffffff1c;padding-top:16px}
 #pn input,#pn textarea{width:100%;padding:11px 14px;border:1px solid var(--l);border-radius:12px;font:inherit;background:#fff;color:var(--t)}
 .tot{font-weight:700;font-size:19px;display:flex;justify-content:space-between}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
-@media(max-width:820px){.mh .cb{order:2;margin-left:auto}.mh .sr{order:3;flex-basis:100%}.hero .w{grid-template-columns:1fr;padding-block:40px 48px}.vis{min-height:250px}.vis .o1{width:150px;height:170px;font-size:68px}.vis .o2{width:130px;height:150px;font-size:58px}.vis .o3{width:100px;height:100px;font-size:42px;left:40%}.wy{grid-template-columns:1fr}footer .w{grid-template-columns:1fr}.top .w>span:last-child{display:none}.big{grid-template-columns:1fr}.bt{min-height:160px}}
+@media(max-width:820px){.mh .cb{order:2;margin-left:auto}.mh .sr{order:3;flex-basis:100%}.hero .w{grid-template-columns:1fr;padding-block:40px 48px}.vis{min-height:250px}.vis .o1{width:150px;height:170px;font-size:68px}.vis .o2{width:130px;height:150px;font-size:58px}.vis .o3{width:100px;height:100px;font-size:42px;left:40%}.wy{grid-template-columns:1fr}footer .w{grid-template-columns:1fr}.big{grid-template-columns:1fr}.bt{min-height:160px}}
 
 .ti{display:flex;align-items:center;gap:12px;padding:6px 10px}.ti b{display:block;color:var(--t);font-size:15px}.ti span:last-child{font-size:13px;color:var(--m)}
 .ico{width:48px;height:48px;border-radius:14px;background:var(--k);color:var(--y);display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px #e8b92355 inset}
@@ -88,8 +88,22 @@ footer .cr{grid-column:1/-1;border-top:1px solid #ffffff1c;padding-top:16px}
 .qr{display:flex;align-items:center;gap:10px;margin:14px 0}.qr button{width:36px;height:36px;border-radius:10px;border:1px solid var(--l);background:var(--bg);font-size:18px;cursor:pointer}
 .card{cursor:pointer}
 @media(max-width:760px){.pdb{grid-template-columns:1fr;padding:16px;margin:8px auto}.gm{font-size:90px}}
+
+.soc{display:flex;gap:6px;align-items:center}.soc a{width:26px;height:26px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font:700 13px Sora,sans-serif;text-decoration:none}
+footer a{display:block;color:#cfcdc2;text-decoration:none;padding:2px 0}footer a:hover{color:var(--y)}footer .soc a{display:grid;padding:0}
+.fl{display:flex;align-items:center;gap:10px}.fl img,.fl svg{width:46px;height:46px;border-radius:12px;object-fit:cover}.fc{margin:3px 0}
+footer .w{grid-template-columns:1.4fr 1fr 1fr!important}
+.bn{display:none}
+.stt{position:fixed;right:0;top:52%;z-index:35;background:var(--y);color:#111;border:0;border-radius:12px 0 0 12px;padding:8px 10px;font:600 12px "Hind Siliguri",sans-serif;cursor:pointer;box-shadow:0 8px 20px -8px #0008;display:flex;flex-direction:column;align-items:center;line-height:1.2}.stt b{font-size:13px}
+.hb{position:absolute;right:20px;top:60px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 12px -4px #0006;font-size:18px;cursor:pointer;color:#999;display:grid;place-items:center;z-index:2}.hb.on{color:var(--r)}
+#pol{position:fixed;inset:0;background:#000b;display:none;z-index:60;overflow:auto;padding:16px}#pol.on{display:block}
+@media(max-width:820px){
+ .bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--l);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+ .bn a{flex:1;text-align:center;text-decoration:none;color:var(--t);font:600 11px "Hind Siliguri",sans-serif;display:flex;flex-direction:column;align-items:center;gap:1px}
+ .bn i{font-style:normal;font-size:20px;position:relative;line-height:1.2}.bn u{position:absolute;top:-4px;right:-10px;background:var(--y);color:#000;border-radius:99px;font:700 10px sans-serif;padding:0 5px;text-decoration:none}
+ body{padding-bottom:62px}.wa{display:none}.stt{top:44%}footer .w{grid-template-columns:1fr!important}}
 </style></head><body>
-<div class="top"><div class="w"><span><b>♛</b> Dream Big • Shop Smart • Live Better</span><span id="tp"></span></div></div>
+<div class="top"><div class="w"><span id="tp"></span><span class="soc" id="soc"></span></div></div>
 <header><div class="w mh"><a class="lg" href="#"><span class="lgm" id="lgm"><svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d56b"/><stop offset="1" stop-color="#c8951a"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b0b0c"/><rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="url(#gg)" stroke-width="2"/><path d="M19 22l4 5 5-8 4 8 5-8 4 8 4-5-2 10H21z" fill="url(#gg)"/><text x="32" y="50" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="21" fill="url(#gg)">AS</text></svg></span><div><b id="lgn">AS MART</b><small>অনলাইন শপ</small></div></a>
 <form class="sr" onsubmit="return false"><input id="q" placeholder="ইলেকট্রনিক্স বা পোশাক খুঁজুন…" aria-label="পণ্য খুঁজুন"><button aria-label="খুঁজুন">🔍</button></form>
 <button class="cb" id="cb">🛒 কার্ট<span id="cn">০</span></button></div>
@@ -110,7 +124,14 @@ footer .cr{grid-column:1/-1;border-top:1px solid #ffffff1c;padding-top:16px}
 <div class="box"><span class="pb ng">Nagad</span><h3>Send Money</h3><div class="num" id="ng"></div><button class="cp" data-c="ng">কপি</button></div>
 <div class="box"><span class="pb wa2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>&nbsp;Call / WhatsApp</span><h3>অর্ডার ও সাপোর্ট</h3><div class="num" id="ph"></div><button class="cp" data-c="ph">কপি</button><p style="margin:8px 0 0;color:var(--m);font-size:14px" id="hr"></p></div></div>
 <p class="empty">টাকা পাঠানোর পর ট্রানজেকশন আইডি WhatsApp-এ জানান।</p></div>
-<footer><div class="w"><div><div class="lgt" id="lgt2">AS MART</div>স্মার্ট কেনাকাটা, সুখী জীবনের শুরু এখানেই।</div><div><b>যোগাযোগ</b><br><span id="f1"></span><br><span id="f2"></span></div><div><b>লিংক</b><br><a href="#shop" style="color:inherit">সব পণ্য</a><br><a href="#pay" style="color:inherit">পেমেন্ট</a></div><div class="cr">© 2026 AS MART. সব অধিকার সংরক্ষিত।</div></div></footer>
+<footer><div class="w"><div><div class="fl"><span id="flm"></span><div class="lgt" id="lgt2">AS MART</div></div><p style="margin:8px 0">স্মার্ট কেনাকাটা, সুখী জীবনের শুরু এখানেই।</p>
+<div class="fc">📍 <span id="f2"></span></div><div class="fc">📞 <span id="f1"></span></div><div class="soc" id="soc2" style="margin-top:10px"></div></div>
+<div><b>প্রয়োজনীয় লিংক</b><br><a href="#">হোম</a><a href="#shop">সব পণ্য</a><a href="#pay">পেমেন্ট</a><a href="#" id="pl1">রিটার্ন ও রিফান্ড নীতি</a><a href="#pay">যোগাযোগ</a></div>
+<div><b>বিভাগ</b><div id="fcat"></div></div>
+<div class="cr">© 2026 <span id="cp">AS MART</span>. সব অধিকার সংরক্ষিত।</div></div></footer>
+<nav class="bn" aria-label="নিচের মেনু"><a href="#" data-a="home"><i>🏠</i>হোম</a><a href="#shop" data-a="shop"><i>🛍</i>শপ</a><a href="#shop" data-a="wish"><i>♡<u id="wc">০</u></i>পছন্দ</a><a href="#" data-a="cart"><i>🛒<u id="cn2">০</u></i>কার্ট</a><a href="#" data-a="wa" id="bwa"><i>💬</i>WhatsApp</a></nav>
+<button class="stt" id="stt" aria-label="কার্ট খুলুন">🛒 মোট<b id="stv">৳০</b></button>
+<div id="pol" role="dialog" aria-label="নীতি"><div class="pdb" style="display:block;max-width:560px"><button class="pdx" id="polx" aria-label="বন্ধ">✕</button><h2 style="margin-top:0">রিটার্ন ও রিফান্ড নীতি</h2><div id="polt" style="white-space:pre-line;color:#444"></div></div></div>
 <a class="wa" id="wa" href="#" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
 <div id="pd" role="dialog" aria-label="পণ্যের বিবরণ"><div class="pdb"><button class="pdx" id="pdx" aria-label="বন্ধ">✕</button>
 <div><div class="gm" id="gm"><button class="gn l" id="gl" aria-label="আগের ছবি">‹</button><button class="gn r" id="gr2" aria-label="পরের ছবি">›</button></div><div class="gt" id="gt"></div></div>
@@ -126,11 +147,25 @@ function asmMain(){var A=window.ASM,$=function(i){return document.getElementById
 var bn=function(n){return String(n).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})};
 var cart={},cat="",qs="";try{cart=JSON.parse(localStorage.getItem("asm_cart")||"{}")}catch(e){}
 function save(){try{localStorage.setItem("asm_cart",JSON.stringify(cart))}catch(e){}}
-if(A.logo){var lm=$("lgm");lm.innerHTML="";var li=document.createElement("img");li.src=A.logo;li.alt=A.name;lm.appendChild(li)}$("lgn").textContent=A.name||"AS MART";$("lgt2").textContent=A.name||"AS MART";document.title=(A.name||"AS MART")+" – অনলাইন শপ";$("tp").textContent="📞 "+bn(A.phone);$("f1").textContent="📞 "+bn(A.phone);$("f2").textContent="📍 "+A.address;var wl="https://wa.me/"+A.wa;$("wl").href=wl;$("wa").href=wl;$("tg").textContent="“"+A.tag+"”";$("hr").textContent=A.hours;
+if(A.logo){var lm=$("lgm");lm.innerHTML="";var li=document.createElement("img");li.src=A.logo;li.alt=A.name;lm.appendChild(li)}$("lgn").textContent=A.name||"AS MART";$("lgt2").textContent=A.name||"AS MART";document.title=(A.name||"AS MART")+" – অনলাইন শপ";$("tp").textContent="📞 "+bn(A.phone);$("f1").textContent=bn(A.phone);$("f2").textContent=A.address;var wl="https://wa.me/"+A.wa;$("wl").href=wl;$("wa").href=wl;$("tg").textContent="“"+A.tag+"”";$("hr").textContent=A.hours;
 $("bk").textContent=bn(A.bkash);$("ng").textContent=bn(A.nagad);$("ph").textContent=bn(A.phone);
 if(A.banner){var im=$("bn");im.src=A.banner;im.hidden=false}
 var raw={bk:A.bkash,ng:A.nagad,ph:A.phone};
 document.querySelectorAll(".cp[data-c]").forEach(function(b){b.onclick=function(){var v=raw[b.dataset.c];try{navigator.clipboard.writeText(v).then(function(){b.textContent="কপি হয়েছে"},function(){b.textContent=v})}catch(e){b.textContent=v}}});
+
+var wl={};try{wl=JSON.parse(localStorage.getItem("asm_wl")||"{}")}catch(e){}var view="";
+function wsave(){try{localStorage.setItem("asm_wl",JSON.stringify(wl))}catch(e){}$("wc").textContent=bn(Object.keys(wl).length)}
+function socs(){var L=[["fb","f",A.fb],["yt","▶",A.yt],["ig","◎",A.ig],["tt","♪",A.tt],["wa","💬","https://wa.me/"+A.wa]];["soc","soc2"].forEach(function(id){var c=$(id);c.innerHTML="";L.forEach(function(x){if(!x[2]||!/^https:\/\//.test(x[2]))return;var a=document.createElement("a");a.href=x[2];a.target="_blank";a.rel="noopener";a.textContent=x[1];a.setAttribute("aria-label",x[0]);c.appendChild(a)})})}
+socs();wsave();
+var fc=$("fcat");A.cats.forEach(function(x){var a=document.createElement("a");a.href="#shop";a.textContent=x[1]+" "+x[0];a.onclick=function(){cat=x[0];view="";cats();grid()};fc.appendChild(a)});
+var fl=$("flm");if(A.logo){var fi=document.createElement("img");fi.src=A.logo;fi.alt="";fl.appendChild(fi)}else fl.innerHTML=$("lgm").innerHTML;
+$("cp").textContent=A.name||"AS MART";$("bwa").href="https://wa.me/"+A.wa;$("bwa").target="_blank";
+var POL=A.policy||"• পণ্য হাতে পেয়ে দেখে নিন।\n• কোনো সমস্যা থাকলে ডেলিভারির ২৪ ঘণ্টার মধ্যে WhatsApp-এ ছবিসহ জানান।\n• ভুল বা ত্রুটিপূর্ণ পণ্য হলে পরিবর্তন বা টাকা ফেরতের ব্যবস্থা করা হবে।\n• ব্যবহৃত বা ক্ষতিগ্রস্ত পণ্য ফেরত নেওয়া হয় না।";
+$("polt").textContent=POL;$("pl1").onclick=function(e){e.preventDefault();$("pol").classList.add("on")};$("polx").onclick=function(){$("pol").classList.remove("on")};$("pol").onclick=function(e){if(e.target.id==="pol")$("pol").classList.remove("on")};
+document.querySelectorAll(".bn a").forEach(function(a){a.onclick=function(e){var k=a.dataset.a;if(k==="wa")return;if(k==="cart"){e.preventDefault();$("dr").classList.add("on");return}
+ if(k==="home"){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});return}
+ view=k==="wish"?"wish":"";if(k==="shop"){cat="";}cats();grid()}});
+$("stt").onclick=function(){$("dr").classList.add("on")};
 var so="";
 var cd={"ইলেকট্রনিক্স":"ইয়ারবাড, ঘড়ি, পাওয়ার ব্যাংক ও আরও","পোশাক":"শার্ট, টি-শার্ট, পাঞ্জাবি, জুতা"};
 function tiles(){var B=$("big");B.innerHTML="";A.cats.forEach(function(x,i){var b=document.createElement("button");b.className="bt b"+(i%4+1);b.dataset.c=x[0];var h=document.createElement("h3");h.textContent=x[0];var p=document.createElement("p");p.textContent=cd[x[0]]||"সব পণ্য দেখুন";var g=document.createElement("span");g.className="go";g.textContent="দেখুন →";var ic=document.createElement("i");ic.textContent=x[1]||"🛍";b.append(h,p,g,ic);B.appendChild(b)})}
@@ -155,12 +190,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("pd").cla
 $("gl").onclick=function(){var n=imgsOf(cur).length;gi=(gi+n-1)%n;showG()};$("gr2").onclick=function(){var n=imgsOf(cur).length;gi=(gi+1)%n;showG()};
 $("qm").onclick=function(){if(gq>1)gq--;$("qn").textContent=bn(gq)};$("qp").onclick=function(){gq++;$("qn").textContent=bn(gq)};
 $("pa").onclick=function(){if(cur.out)return;cart[cur.id]=(cart[cur.id]||0)+gq;save();draw();$("pd").classList.remove("on")};
-function grid(){var g=$("gr");g.innerHTML="";$("st").textContent=cat||"সব পণ্য";
- var L=A.products.filter(function(p){return(!cat||p.c===cat)&&(!qs||(p.n+" "+p.c).toLowerCase().indexOf(qs)>=0)});if(so==="a")L.sort(function(x,y){return x.p-y.p});if(so==="d")L.sort(function(x,y){return y.p-x.p});if(so==="o")L.sort(function(x,y){return((y.o||y.p)-y.p)/(y.o||y.p)-((x.o||x.p)-x.p)/(x.o||x.p)});
- if(!L.length){g.innerHTML='<p class="empty">কোনো পণ্য পাওয়া যায়নি।</p>';return}
+function grid(){var g=$("gr");g.innerHTML="";$("st").textContent=view==="wish"?"আমার পছন্দের তালিকা":(cat||"সব পণ্য");
+ var L=A.products.filter(function(p){return(view!=="wish"||wl[p.id])&&(!cat||p.c===cat)&&(!qs||(p.n+" "+p.c).toLowerCase().indexOf(qs)>=0)});if(so==="a")L.sort(function(x,y){return x.p-y.p});if(so==="d")L.sort(function(x,y){return y.p-x.p});if(so==="o")L.sort(function(x,y){return((y.o||y.p)-y.p)/(y.o||y.p)-((x.o||x.p)-x.p)/(x.o||x.p)});
+ if(!L.length){g.innerHTML='<p class="empty">'+(view==="wish"?"পছন্দের তালিকা খালি। পণ্যের ♡ চাপুন।":"কোনো পণ্য পাওয়া যায়নি।")+'</p>';return}
  L.forEach(function(p){var d=document.createElement("div");d.className="card";var ph=document.createElement("div");ph.className="ph";
   if(p.img){ph.style.backgroundImage="url('"+p.img.replace(/'/g,"%27")+"')"}else ph.textContent=p.icon||"🛍";
-  d.appendChild(ph);
+  d.appendChild(ph);var hb=document.createElement("button");hb.className="hb"+(wl[p.id]?" on":"");hb.textContent=wl[p.id]?"♥":"♡";hb.setAttribute("aria-label","পছন্দের তালিকা");hb.onclick=function(e){e.stopPropagation();if(wl[p.id])delete wl[p.id];else wl[p.id]=1;wsave();hb.className="hb"+(wl[p.id]?" on":"");hb.textContent=wl[p.id]?"♥":"♡";if(view==="wish")grid()};d.appendChild(hb);
   if(p.o>p.p){var o=document.createElement("span");o.className="off";o.textContent="-"+bn(Math.round((1-p.p/p.o)*100))+"%";d.appendChild(o)}
   if(p.sample){var t=document.createElement("span");t.className="tag";t.textContent="নমুনা";d.appendChild(t)}
   var c=document.createElement("div");c.className="cd";var n=document.createElement("b");n.textContent=p.n;var u=document.createElement("small");u.textContent=p.u;
@@ -175,7 +210,7 @@ function draw(){var k=Object.keys(cart).filter(function(i){return byId(i)&&cart[
   var m=document.createElement("button");m.textContent="−";m.setAttribute("aria-label","কমান");m.onclick=function(){cart[i]--;if(cart[i]<1)delete cart[i];save();draw()};
   var c=document.createElement("b");c.textContent=" "+bn(q)+" ";var pl=document.createElement("button");pl.textContent="+";pl.setAttribute("aria-label","বাড়ান");pl.onclick=function(){cart[i]++;save();draw()};
   q2.append(m,c,pl);var pr=document.createElement("b");pr.textContent="৳"+bn(q*p.p);r.append(s,q2,pr);L.appendChild(r)});
- $("cn").textContent=bn(n);$("tt").textContent="৳"+bn(t)}
+ $("cn").textContent=bn(n);$("cn2").textContent=bn(n);$("stv").textContent="৳"+bn(t);$("tt").textContent="৳"+bn(t)}
 $("cb").onclick=function(){$("dr").classList.add("on")};$("x").onclick=function(){$("dr").classList.remove("on")};
 $("dr").onclick=function(e){if(e.target.id==="dr")$("dr").classList.remove("on")};
 $("go").onclick=function(){var k=Object.keys(cart).filter(function(i){return byId(i)&&cart[i]>0}),nm=$("nm").value.trim(),mb=$("mb").value.trim(),ad=$("ad").value.trim();
@@ -187,7 +222,7 @@ $("go").onclick=function(){var k=Object.keys(cart).filter(function(i){return byI
 tiles();cats();grid();draw()}
 (function(){var U="https://prpzuxywmndbgbzklkdz.supabase.co",K="sb_publishable_qkDMD8IJAXPePPVNjTLibg_AsE04g0P",done=false;
 function go(){if(done)return;done=true;asmMain()}
-function merge(d){var A=window.ASM;if(!d)return;var st=d.settings||{};["name","tag","phone","bkash","nagad","address","hours","logo","banner"].forEach(function(k){if(st[k])A[k]=st[k]});if(A.phone)A.wa=String(A.phone).replace(/\D/g,"").replace(/^0/,"880");if(Array.isArray(d.cats)&&d.cats.length)A.cats=d.cats;if(Array.isArray(d.products))A.products=d.products}
+function merge(d){var A=window.ASM;if(!d)return;var st=d.settings||{};["name","tag","phone","bkash","nagad","address","hours","logo","banner","fb","yt","ig","tt","policy"].forEach(function(k){if(st[k])A[k]=st[k]});if(A.phone)A.wa=String(A.phone).replace(/\D/g,"").replace(/^0/,"880");if(Array.isArray(d.cats)&&d.cats.length)A.cats=d.cats;if(Array.isArray(d.products))A.products=d.products}
 var t=setTimeout(go,2500);
 try{fetch(U+"/rest/v1/asmart_site?key=eq.main&select=data",{headers:{apikey:K}}).then(function(r){return r.ok?r.json():[]}).then(function(j){if(j&&j[0])merge(j[0].data)}).catch(function(){}).then(function(){clearTimeout(t);go()})}catch(e){go()}})();
 </script></body></html>

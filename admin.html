@@ -32,7 +32,11 @@ input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--l);bor
 <div class="row"><div><label for="s_name">দোকানের নাম</label><input id="s_name"></div><div><label for="s_tag">স্লোগান</label><input id="s_tag"></div></div>
 <div class="row"><div><label for="s_phone">ফোন / WhatsApp</label><input id="s_phone" inputmode="tel"></div><div><label for="s_addr">এলাকা</label><input id="s_addr"></div></div>
 <div class="row"><div><label for="s_bk">বিকাশ নম্বর</label><input id="s_bk" inputmode="tel"></div><div><label for="s_ng">নগদ নম্বর</label><input id="s_ng" inputmode="tel"></div></div>
-<label for="s_hr">খোলার সময়</label><input id="s_hr"></div>
+<label for="s_hr">খোলার সময়</label><input id="s_hr">
+<div class="row"><div><label for="s_fb">Facebook পেজ লিংক</label><input id="s_fb" placeholder="https://facebook.com/..."></div><div><label for="s_ig">Instagram লিংক</label><input id="s_ig" placeholder="https://instagram.com/..."></div></div>
+<div class="row"><div><label for="s_yt">YouTube লিংক</label><input id="s_yt" placeholder="https://youtube.com/..."></div><div><label for="s_tt">TikTok লিংক</label><input id="s_tt" placeholder="https://tiktok.com/@..."></div></div>
+<small>লিংক ফাঁকা রাখলে ওই আইকন সাইটে দেখাবে না।</small>
+<label for="s_pol">রিটার্ন ও রিফান্ড নীতি (ফাঁকা রাখলে সাধারণ নীতি দেখাবে)</label><textarea id="s_pol" rows="4"></textarea></div>
 <div class="card"><h2>বিভাগ</h2><small>নাম ও একটা ইমোজি (যেমন 📱)। মুছলে ওই বিভাগের পণ্য সব পণ্যে থাকবে।</small><div id="cl"></div><p><button class="btn s d" id="ca">+ নতুন বিভাগ</button></p></div>
 <div class="card"><h2>পণ্য <small id="pc"></small></h2><div id="pl"></div><p><button class="btn" id="pa">+ নতুন পণ্য যোগ করুন</button></p></div>
 </div></div>
@@ -58,7 +62,7 @@ function up(file,cb){var img=new Image(),u=URL.createObjectURL(file);img.onload=
 function bg(el,u){if(u)el.style.backgroundImage="url('"+u.replace(/'/g,"%27")+"')"}
 function input(v,ph,cls,fn,type){var i=document.createElement("input");i.value=v==null?"":v;if(ph)i.placeholder=ph;if(type)i.type=type;if(type==="number")i.inputMode="numeric";i.oninput=function(){fn(i.value)};return i}
 function lab(t){var l=document.createElement("label");l.textContent=t;return l}
-function draw(){var S=D.settings;$("s_name").value=S.name||"AS MART";$("s_tag").value=S.tag||"";$("s_phone").value=S.phone||"";$("s_addr").value=S.address||"";$("s_bk").value=S.bkash||"";$("s_ng").value=S.nagad||"";$("s_hr").value=S.hours||"";
+function draw(){var S=D.settings;$("s_name").value=S.name||"AS MART";$("s_tag").value=S.tag||"";$("s_phone").value=S.phone||"";$("s_addr").value=S.address||"";$("s_bk").value=S.bkash||"";$("s_ng").value=S.nagad||"";$("s_hr").value=S.hours||"";$("s_fb").value=S.fb||"";$("s_ig").value=S.ig||"";$("s_yt").value=S.yt||"";$("s_tt").value=S.tt||"";$("s_pol").value=S.policy||"";
  var lp=$("lgp");lp.style.backgroundImage="";lp.textContent="AS";bg(lp,S.logo);if(S.logo)lp.textContent="";
  var cl=$("cl");cl.innerHTML="";D.cats.forEach(function(c,i){var r=document.createElement("div");r.className="row";r.style.gridTemplateColumns="70px 1fr auto";r.style.margin="8px 0";r.appendChild(input(c[1],"",0,function(v){c[1]=v}));r.appendChild(input(c[0],"বিভাগের নাম",0,function(v){c[0]=v}));var x=document.createElement("button");x.className="btn x s";x.textContent="মুছুন";x.onclick=function(){D.cats.splice(i,1);draw()};r.appendChild(x);cl.appendChild(r)});
  var pl=$("pl");pl.innerHTML="";$("pc").textContent="("+D.products.length+"টি)";
@@ -79,8 +83,8 @@ function draw(){var S=D.settings;$("s_name").value=S.name||"AS MART";$("s_tag").
 $("pa").onclick=function(){D.products.unshift({id:Date.now(),n:"",c:(D.cats[0]||[""])[0],p:0,o:0,u:"১ পিস",d:"",imgs:[],icon:"🛍",_o:true});draw()};
 $("ca").onclick=function(){D.cats.push(["নতুন বিভাগ","🛍"]);draw()};
 $("lgf").onchange=function(){var f=this.files[0];if(!f)return;msg("st","লোগো আপলোড হচ্ছে…");up(f,function(e,u){if(e){msg("st","ব্যর্থ: "+e.message,"er");return}D.settings.logo=u;draw();msg("st","✅ লোগো যোগ হয়েছে। এখন সেভ চাপুন।")})};
-function bind(id,k){$(id).oninput=function(){D.settings[k]=this.value.trim()}}
-[["s_name","name"],["s_tag","tag"],["s_phone","phone"],["s_addr","address"],["s_bk","bkash"],["s_ng","nagad"],["s_hr","hours"]].forEach(function(a){bind(a[0],a[1])});
+function bind(id,k){$(id).oninput=function(){D.settings[k]=k==="policy"?this.value:this.value.trim()}}
+[["s_name","name"],["s_tag","tag"],["s_phone","phone"],["s_addr","address"],["s_bk","bkash"],["s_ng","nagad"],["s_hr","hours"],["s_fb","fb"],["s_ig","ig"],["s_yt","yt"],["s_tt","tt"],["s_pol","policy"]].forEach(function(a){bind(a[0],a[1])});
 $("sv").onclick=function(){var out={settings:D.settings,cats:D.cats.filter(function(c){return c[0]}),products:D.products.map(function(p){var q=Object.assign({},p);delete q._o;q.imgs=(q.imgs||[]).slice(0,5);return q})};
  $("sv").disabled=true;msg("st","সেভ হচ্ছে…");
  fetch(U+"/rest/v1/asmart_site?on_conflict=key",{method:"POST",headers:Object.assign(H(true),{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"main",data:out,updated_at:new Date().toISOString()})}).then(chk).then(function(){msg("st","✅ সেভ হয়েছে। সাইটে ১ মিনিটের মধ্যে দেখা যাবে (রিফ্রেশ করুন)।")}).catch(function(e){msg("st","সেভ হয়নি: "+e.message,"er")}).then(function(){$("sv").disabled=false;window.scrollTo(0,0)})};
