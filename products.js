@@ -4,13 +4,15 @@ window.ASM={
  phone:"01887682696",wa:"8801887682696",bkash:"01869463040",nagad:"01869463040",
  hours:"প্রতিদিন সকাল ৯টা – রাত ১০টা",address:"চট্টগ্রাম",
  banner:"", // হিরোর ডানের ছবি (যেমন "images/banner.png")
- cats:[["মোবাইল ও এক্সেসরিজ","📱"],["ল্যাপটপ ও কম্পিউটার","💻"],["ইলেকট্রনিক্স","🎧"],["পোশাক ও ফ্যাশন","👕"],["কসমেটিক্স","💄"],["হোম ডেকর","🪴"],["ব্যাগ ও পার্স","👜"],["গিফট আইটেম","🎁"]],
+ cats:[["ইলেকট্রনিক্স","🎧"],["পোশাক","👕"]],
  products:[
   {id:1,n:"TWS Wireless Earbuds",c:"ইলেকট্রনিক্স",p:1199,o:2000,u:"১ পিস",icon:"🎧",img:"",sample:true},
-  {id:2,n:"Smart Watch Series 10",c:"মোবাইল ও এক্সেসরিজ",p:2299,o:3500,u:"১ পিস",icon:"⌚",img:"",sample:true},
-  {id:3,n:"Travel Backpack",c:"ব্যাগ ও পার্স",p:1050,o:1500,u:"১ পিস",icon:"🎒",img:"",sample:true},
-  {id:4,n:"Men's Casual Shirt",c:"পোশাক ও ফ্যাশন",p:899,o:1200,u:"১ পিস",icon:"👔",img:"",sample:true},
-  {id:5,n:"Sports Shoes",c:"পোশাক ও ফ্যাশন",p:1999,o:2500,u:"১ জোড়া",icon:"👟",img:"",sample:true},
-  {id:6,n:"Gift Box",c:"গিফট আইটেম",p:650,o:0,u:"১ বক্স",icon:"🎁",img:"",sample:true}
+  {id:2,n:"Smart Watch",c:"ইলেকট্রনিক্স",p:2299,o:3500,u:"১ পিস",icon:"⌚",img:"",sample:true},
+  {id:3,n:"Power Bank 10000mAh",c:"ইলেকট্রনিক্স",p:1250,o:1600,u:"১ পিস",icon:"🔋",img:"",sample:true},
+  {id:4,n:"Bluetooth Speaker",c:"ইলেকট্রনিক্স",p:999,o:1400,u:"১ পিস",icon:"🔊",img:"",sample:true},
+  {id:5,n:"Men's Casual Shirt",c:"পোশাক",p:899,o:1200,u:"১ পিস",icon:"👔",img:"",sample:true},
+  {id:6,n:"Cotton T-Shirt",c:"পোশাক",p:450,o:600,u:"১ পিস",icon:"👕",img:"",sample:true},
+  {id:7,n:"Panjabi",c:"পোশাক",p:1350,o:1800,u:"১ পিস",icon:"🥼",img:"",sample:true},
+  {id:8,n:"Sports Shoes",c:"পোশাক",p:1999,o:2500,u:"১ জোড়া",icon:"👟",img:"",sample:true}
  ]
 };
