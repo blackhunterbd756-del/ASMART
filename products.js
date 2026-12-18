@@ -4,7 +4,7 @@ window.ASM={
  name:"AS MART",tag:"স্মার্ট কেনাকাটা, সুখী জীবনের শুরু এখানেই!",
  phone:"01887682696",wa:"8801887682696",bkash:"01869463040",nagad:"01869463040",
  hours:"প্রতিদিন সকাল ৯টা – রাত ১০টা",address:"চট্টগ্রাম",
- banner:"", // হিরোর ডানের ছবি (যেমন "images/banner.png")
+ banner:"images/hero-logo.jpg",logo:"images/logo.jpg", // হিরোর ডানের ছবি (যেমন "images/banner.png")
  cats:[["ইলেকট্রনিক্স","🎧"],["পোশাক","👕"]],
  products:[
   {id:1,n:"TWS Wireless Earbuds",c:"ইলেকট্রনিক্স",p:1199,o:2000,u:"১ পিস",icon:"🎧",img:"",imgs:[],d:"নমুনা বিবরণ: এখানে পণ্যের মান, রং ও সাইজ লিখুন।",sample:true},
