@@ -179,6 +179,43 @@ header{box-shadow:0 8px 24px -18px rgba(10,42,102,.6)}.sr{box-shadow:0 4px 14px 
 .bn{border-radius:22px 22px 0 0;box-shadow:0 -10px 30px -14px #0a2a66aa;border-top:0}.bn a:active{transform:scale(.94)}
 @media(prefers-reduced-motion:no-preference){.card,.bt,.why div,.btn{transition:transform .25s,box-shadow .25s,background .25s}.slt{scroll-behavior:smooth}}
 ::selection{background:#2f8cff;color:#fff}
+
+/* Mobile layout and uncropped banner fix */
+.slt{align-items:stretch;min-width:0}
+.slt>div{flex:0 0 100%;min-width:0}
+.slt>.hero{flex:0 0 100%;width:100%;min-width:100%}
+.slt img{width:100%;height:auto!important;max-height:none;aspect-ratio:16/7;object-fit:contain!important;background:#f5f7fb}
+.pt2 a{min-width:0}
+.pt2 a img{object-fit:contain!important;background:#f5f7fb}
+.card,.cd,.cd b{min-width:0;overflow-wrap:anywhere}
+@media(max-width:820px){
+ .sl{border-radius:16px}
+ .slt img{aspect-ratio:16/8;object-fit:contain!important}
+ .slt>.hero{min-height:0}
+ .slt>.hero .w{padding:28px 16px 32px;gap:12px}
+ .slt>.hero h1{font-size:clamp(27px,7vw,40px);line-height:1.18}
+ .slt>.hero p{font-size:15px}
+ .slt>.hero .vis{min-height:170px}
+ .slt>.hero .vis img{height:auto!important;max-height:220px;object-fit:contain!important}
+ .pt2{gap:8px}
+ .pt2 a{min-height:86px;padding:8px}
+ .pt2 a i{font-size:34px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .grid .card{padding:8px;border-radius:15px}
+ .grid .ph{border-radius:11px}
+ .grid .cd b{font-size:14px}
+ .grid .pr{font-size:16px}
+ .grid .acts{gap:5px}
+ .grid .acts .add{font-size:12px;padding:8px 3px}
+}
+@media(max-width:380px){
+ .w{padding-left:12px;padding-right:12px}
+ .pt2 a{font-size:13px}
+ .grid{gap:8px}
+ .grid .card{padding:7px}
+ .grid .acts{grid-template-columns:1fr}
+}
+
 </style></head><body>
 <div class="top"><div class="w"><span id="tp"></span><a class="tl" id="trk" href="#" target="_blank" rel="noopener">📦 অর্ডার ট্র্যাক</a><span class="soc" id="soc"></span></div></div>
 <header><div class="w mh"><button class="bgr" id="bgr" aria-label="মেনু">☰</button><a class="lg" href="#"><span class="lgm" id="lgm"><svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ab8ff"/><stop offset="1" stop-color="#2f8cff"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b0b0c"/><rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="url(#gg)" stroke-width="2"/><path d="M19 22l4 5 5-8 4 8 5-8 4 8 4-5-2 10H21z" fill="url(#gg)"/><text x="32" y="50" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="21" fill="url(#gg)">AS</text></svg></span><div><b id="lgn">AS MART BD</b><small>অনলাইন শপ</small></div></a>
