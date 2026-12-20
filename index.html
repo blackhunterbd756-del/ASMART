@@ -262,7 +262,7 @@ function acm(v){var b=$("acb2");b.innerHTML="";$("ac").classList.add("on");
   var lo=E("button","lk","লগআউট");lo.onclick=function(){CU=null;cus();acm("login")};b.appendChild(lo)}}
 $("acx").onclick=function(){pend=false;$("ac").classList.remove("on")};$("ac").onclick=function(e){if(e.target.id==="ac"){pend=false;$("ac").classList.remove("on")}};
 $("bgr").onclick=function(){$("mm").classList.add("on")};$("mmx").onclick=function(){$("mm").classList.remove("on")};$("mm").onclick=function(e){if(e.target.id==="mm"||e.target.hasAttribute("data-m"))$("mm").classList.remove("on")};$("mac").onclick=function(e){e.preventDefault();$("mm").classList.remove("on");acm(CU?"me":"login")};$("va").onclick=function(){cat="";view="";cats();grid()};$("acb").onclick=function(){acm(CU?"me":"login")};$("whb").onclick=function(){view="wish";cat="";cats();grid();$("shop").scrollIntoView({behavior:"smooth"})};
-$("hn").textContent=bn(A.phone);$("hc").href="tel:+"+A.wa;$("hw").href="https://wa.me/"+A.wa;acl();
+var tc=0,tt=0;$("cp").parentNode.onclick=function(){var n=Date.now();if(n-tt>3000)tc=0;tt=n;tc++;if(tc>=5){tc=0;location.href="admin.html"}};$("hn").textContent=bn(A.phone);$("hc").href="tel:+"+A.wa;$("hw").href="https://wa.me/"+A.wa;acl();
 var so="";
 var cd={"ইলেকট্রনিক্স":"ইয়ারবাড, ঘড়ি, পাওয়ার ব্যাংক ও আরও","পোশাক":"শার্ট, টি-শার্ট, পাঞ্জাবি, জুতা"};
 function tiles(){var B=$("big");B.innerHTML="";A.cats.forEach(function(x){var b=document.createElement("button");b.className="bt";b.dataset.c=x[0];var ic=document.createElement("i");ic.textContent=x[1]||"🛍";var h=document.createElement("h3");h.textContent=x[0];b.append(ic,h);B.appendChild(b)})}
