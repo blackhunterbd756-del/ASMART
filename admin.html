@@ -26,7 +26,7 @@ body{background:var(--bg)}header{background:linear-gradient(135deg,#0b0b0c,#1230
 .card{border-radius:18px;border:0;box-shadow:0 6px 20px -12px #0a2a66aa}
 input,select,textarea{padding:13px 14px;border-radius:12px;font-size:16px}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}.sum div{background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 6px 20px -12px #0a2a66aa}.sum b{display:block;font-size:26px;color:var(--y)}.sum span{color:var(--m);font-size:14px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:54px;z-index:4;background:var(--bg);padding:10px 0}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:sticky;top:54px;z-index:4;background:var(--bg);padding:10px 0}
 .tabs button{border:0;background:#fff;border-radius:14px;padding:10px 4px;font:600 13px "Hind Siliguri",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:22px;color:var(--t);box-shadow:0 4px 14px -10px #0a2a66aa}.tabs button span{font-size:13px}
 .tabs button.on{background:var(--y);color:#fff}
 .card.off{display:none}
@@ -40,7 +40,7 @@ input,select,textarea{padding:13px 14px;border-radius:12px;font-size:16px}
 <p><button class="btn" id="li">লগইন করুন</button></p><div id="le"></div></div>
 <div id="ap" class="hid">
 <div class="sum"><div><b id="n1">০</b><span>পণ্য</span></div><div><b id="n2">০</b><span>নতুন অর্ডার</span></div></div>
-<div class="tabs" id="tabs"><button data-t="orders" class="on">📦<span>অর্ডার</span></button><button data-t="products">🛍<span>পণ্য</span></button><button data-t="banners">🖼<span>ব্যানার</span></button><button data-t="shop">🏪<span>দোকান</span></button></div>
+<div class="tabs" id="tabs"><button data-t="orders" class="on">📦<span>অর্ডার</span></button><button data-t="products">🛍<span>পণ্য</span></button><button data-t="banners">🖼<span>ব্যানার</span></button><button data-t="shop">🏪<span>দোকান</span></button><button data-t="chat">💬<span>চ্যাট</span></button></div>
 <div id="st"></div>
 <div class="card" data-p="orders"><h2>📦 কাস্টমারের অর্ডার <button class="btn s d" id="orf" style="float:right">রিফ্রেশ</button></h2><small>লগইন করা কাস্টমারের অর্ডার এখানে জমা হয়। বাকি অর্ডার WhatsApp-এ আসে।</small><div id="ol"></div></div>
 <div class="card" data-p="shop"><h2>🏪 দোকানের তথ্য</h2>
@@ -60,6 +60,7 @@ input,select,textarea{padding:13px 14px;border-radius:12px;font-size:16px}
 </div>
 <div class="card" data-p="products"><h2>🗂 বিভাগ</h2><small>নাম ও একটা ইমোজি (যেমন 📱)। মুছলে ওই বিভাগের পণ্য সব পণ্যে থাকবে।</small><div id="cl"></div><p><button class="btn s d" id="ca">+ নতুন বিভাগ</button></p></div>
 <div class="card" data-p="products"><h2>🛍 পণ্য <small id="pc"></small></h2><input id="ps" placeholder="🔍 পণ্য খুঁজুন…" style="margin-bottom:10px"><div id="pl"></div><p><button class="btn" id="pa">+ নতুন পণ্য যোগ করুন</button></p></div>
+<div class="card" data-p="chat"><h2>💬 কাস্টমার চ্যাট <button class="btn s d" id="chrf" style="float:right">রিফ্রেশ</button></h2><small>শুধু অনুমোদিত অ্যাডমিন এই মেসেজ দেখতে ও উত্তর দিতে পারবেন।</small><div class="row" style="align-items:start"><div><h3 style="font-size:15px">চ্যাট তালিকা</h3><div id="chatlist">লোড হচ্ছে…</div></div><div><h3 style="font-size:15px">কথোপকথন</h3><div id="chatmsgs" style="max-height:360px;overflow:auto;background:#f4f7fc;border-radius:12px;padding:8px">একটি চ্যাট বেছে নিন।</div><textarea id="chatreply" rows="3" maxlength="1500" placeholder="উত্তর লিখুন…"></textarea><button class="btn" id="chsend">উত্তর পাঠান</button></div></div><div id="chatstatus"></div></div>
 </div></div>
 <div class="bar hid" id="bar"><div class="w"><button class="btn" id="sv" style="flex:1">💾 সেভ করুন</button><a href="index.html" target="_blank" class="btn d" style="text-decoration:none">সাইট দেখুন</a></div></div>
 <script src="products.js"></script>
@@ -82,6 +83,12 @@ function orders(){var l=$("ol");l.textContent="লোড হচ্ছে…";fet
 $("orf").onclick=orders;
 
 
+var activeChat=null;
+function chatRpc(name,args){return fetch(U+"/rest/v1/rpc/"+name,{method:"POST",headers:H(true),body:JSON.stringify(args||{})}).then(chk).then(function(r){return r.json()})}
+function loadChats(){var box=$("chatlist");box.textContent="লোড হচ্ছে…";chatRpc("asmart_chat_admin_list",{}).then(function(rows){box.textContent="";if(!rows.length){box.textContent="এখনো কোনো মেসেজ নেই।";return}rows.forEach(function(x){var b=document.createElement("button");b.className="btn s"+(x.id===activeChat?"":" d");b.style.cssText="display:block;width:100%;margin:5px 0;text-align:left";b.textContent=x.customer_name+" · "+(x.status==="open"?"চলমান":"বন্ধ");b.onclick=function(){activeChat=x.id;loadChats();loadChatMessages()};box.appendChild(b)})}).catch(function(e){box.textContent="চ্যাট লোড হয়নি: "+e.message+"। SQL সেটআপ ও অনুমোদিত অ্যাডমিন ইমেইল যাচাই করুন।"})}
+function loadChatMessages(){if(!activeChat)return;var box=$("chatmsgs");chatRpc("asmart_chat_admin_messages",{p_chat_id:activeChat}).then(function(rows){box.textContent="";rows.forEach(function(m){var d=document.createElement("div");d.style.cssText="padding:8px;margin:6px 0;border-radius:10px;background:"+(m.sender==="admin"?"#dcecff":"#fff");var b=document.createElement("b");b.textContent=m.sender==="admin"?"আপনি":m.sender==="bot"?"স্বয়ংক্রিয় উত্তর":"কাস্টমার";var p=document.createElement("div");p.textContent=m.body;d.append(b,p);box.appendChild(d)});box.scrollTop=box.scrollHeight}).catch(function(e){box.textContent="মেসেজ লোড হয়নি: "+e.message})}
+$("chrf").onclick=function(){loadChats();loadChatMessages()};
+$("chsend").onclick=function(){if(!activeChat){msg("chatstatus","আগে একটি চ্যাট বেছে নিন।","er");return}var body=$("chatreply").value.trim();if(!body)return;$("chsend").disabled=true;chatRpc("asmart_chat_admin_reply",{p_chat_id:activeChat,p_body:body}).then(function(){$("chatreply").value="";msg("chatstatus","উত্তর পাঠানো হয়েছে।");loadChatMessages();loadChats()}).catch(function(e){msg("chatstatus",e.message,"er")}).then(function(){$("chsend").disabled=false})};
 var TAB="orders";function tab(t){TAB=t;document.querySelectorAll("#tabs button").forEach(function(b){b.className=b.dataset.t===t?"on":""});document.querySelectorAll("#ap .card[data-p]").forEach(function(c){c.classList.toggle("off",c.dataset.p!==t)})}
 document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){tab(b.dataset.t);window.scrollTo(0,0)}});
 var bnd=function(n){return String(n).replace(/\d/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})};
@@ -90,7 +97,7 @@ function init(){return fetch(U+"/rest/v1/rpc/is_shop_admin",{method:"POST",heade
   if(ok!==true){T=null;try{sessionStorage.removeItem("asm_t")}catch(e){}throw new Error("এই অ্যাকাউন্টে দোকান বদলানোর অনুমতি নেই (অথবা SQL চালানো হয়নি)।")}
   return fetch(U+"/rest/v1/asmart_site?key=eq.main&select=data",{headers:H()}).then(chk).then(function(r){return r.json()})}).then(function(j){
   var d=(j&&j[0]&&j[0].data)||{};var A0=window.ASM||{},def={name:A0.name,tag:A0.tag,phone:A0.phone,address:A0.address,bkash:A0.bkash,nagad:A0.nagad,hours:A0.hours};D={settings:Object.assign({},def,d.settings||{}),cats:d.cats||JSON.parse(JSON.stringify(A0.cats||[])),products:d.products||JSON.parse(JSON.stringify(A0.products||[]))};
-  if(!d.products)window.ASM_FIRST=true;draw();show(true);tab("orders");orders()})}
+  if(!d.products)window.ASM_FIRST=true;draw();show(true);tab("orders");orders();loadChats()})}
 function up(file,cb){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1000,w=img.width,h=img.height,k=Math.min(1,m/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
  c.toBlob(function(b){var n=Date.now().toString(36)+Math.random().toString(36).slice(2,7)+".jpg";fetch(U+"/storage/v1/object/asmart/"+n,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+T,"Content-Type":"image/jpeg"},body:b}).then(chk).then(function(){cb(null,U+"/storage/v1/object/public/asmart/"+n)}).catch(cb)},"image/jpeg",.84);URL.revokeObjectURL(u)};img.onerror=function(){cb(new Error("ছবি পড়া যায়নি"))};img.src=u}
 function bg(el,u){if(u)el.style.backgroundImage="url('"+u.replace(/'/g,"%27")+"')"}
