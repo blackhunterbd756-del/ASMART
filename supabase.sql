@@ -30,3 +30,33 @@ create policy "asmart img upload" on storage.objects for insert to authenticated
 drop policy if exists "asmart img delete" on storage.objects;
 create policy "asmart img delete" on storage.objects for delete to authenticated
   using (bucket_id = 'asmart' and public.is_shop_admin());
+
+-- ====== কাস্টমার অ্যাকাউন্ট ও অর্ডার (পরে যোগ) ======
+create table if not exists public.asmart_orders (
+  id bigint generated always as identity primary key,
+  uid uuid not null default auth.uid(),
+  name text not null check (char_length(name) between 1 and 100),
+  phone text not null check (char_length(phone) between 6 and 20),
+  address text not null check (char_length(address) between 1 and 400),
+  items jsonb not null,
+  total integer not null check (total >= 0),
+  status text not null default 'new' check (status in ('new','confirmed','delivered','cancelled')),
+  created_at timestamptz not null default now()
+);
+alter table public.asmart_orders enable row level security;
+drop policy if exists "order insert own" on public.asmart_orders;
+create policy "order insert own" on public.asmart_orders for insert to authenticated
+  with check (uid = auth.uid() and status = 'new');
+drop policy if exists "order read own or admin" on public.asmart_orders;
+create policy "order read own or admin" on public.asmart_orders for select to authenticated
+  using (uid = auth.uid() or public.is_shop_admin());
+drop policy if exists "order admin update" on public.asmart_orders;
+create policy "order admin update" on public.asmart_orders for update to authenticated
+  using (public.is_shop_admin()) with check (public.is_shop_admin());
+grant select, insert, update on public.asmart_orders to authenticated;
+
+-- ক্লাবের নোটিশ প্রস্তাব যেন কাস্টমাররা পাঠাতে না পারে
+drop policy if exists "member can propose" on public.notice_proposals;
+create policy "member can propose" on public.notice_proposals for insert to authenticated
+  with check (status = 'pending' and author = lower(coalesce(auth.jwt() ->> 'email', ''))
+              and lower(coalesce(auth.jwt() ->> 'email', '')) not like '%@customer.asmart.bd');

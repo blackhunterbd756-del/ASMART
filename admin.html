@@ -27,6 +27,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--l);bor
 <p><button class="btn" id="li">লগইন করুন</button></p><div id="le"></div></div>
 <div id="ap" class="hid">
 <div id="st"></div>
+<div class="card"><h2>📦 কাস্টমারের অর্ডার <button class="btn s d" id="orf" style="float:right">রিফ্রেশ</button></h2><small>লগইন করা কাস্টমারের অর্ডার এখানে জমা হয়। বাকি অর্ডার WhatsApp-এ আসে।</small><div id="ol"></div></div>
 <div class="card"><h2>দোকানের তথ্য</h2>
 <label>লোগো (বর্গাকার ছবি ভালো)</label><div style="display:flex;gap:10px;align-items:center"><div class="pt"><div class="th" id="lgp"></div></div><input type="file" id="lgf" accept="image/*"></div>
 <div class="row"><div><label for="s_name">দোকানের নাম</label><input id="s_name"></div><div><label for="s_tag">স্লোগান</label><input id="s_tag"></div></div>
@@ -54,11 +55,19 @@ function show(on){$("lg").classList.toggle("hid",on);$("ap").classList.toggle("h
 $("li").onclick=function(){msg("le","");var em=$("em").value.trim().toLowerCase(),pw=$("pw").value;if(!em||!pw){msg("le","ইমেইল ও পাসওয়ার্ড দিন।","er");return}
  fetch(U+"/auth/v1/token?grant_type=password",{method:"POST",headers:H(true),body:JSON.stringify({email:em,password:pw})}).then(function(r){if(r.status===400||r.status===401)throw new Error("ইমেইল বা পাসওয়ার্ড ভুল।");return chk(r)}).then(function(r){return r.json()}).then(function(j){T=j.access_token;try{sessionStorage.setItem("asm_t",JSON.stringify(T))}catch(e){}return init()}).catch(function(e){msg("le",e.message,"er")})};
 $("lo").onclick=function(){T=null;try{sessionStorage.removeItem("asm_t")}catch(e){}show(false)};
+
+var STL={"new":"নতুন","confirmed":"কনফার্মড","delivered":"ডেলিভারি হয়েছে","cancelled":"বাতিল"};
+function orders(){var l=$("ol");l.textContent="লোড হচ্ছে…";fetch(U+"/rest/v1/asmart_orders?select=*&order=created_at.desc&limit=50",{headers:H()}).then(chk).then(function(r){return r.json()}).then(function(R){l.innerHTML="";if(!R.length){l.textContent="এখনো কোনো অর্ডার নেই।";return}
+ R.forEach(function(o){var d=document.createElement("div");d.className="pi";var t=new Date(o.created_at);var h=document.createElement("b");h.textContent="#"+o.id+" · "+t.toLocaleString("bn-BD")+" · ৳"+o.total;var n=document.createElement("div");n.textContent=o.name+" · "+o.phone+" · "+o.address;var it=document.createElement("div");it.style.color="var(--m)";it.textContent=(o.items||[]).map(function(i){return i.n+" ×"+i.q}).join(", ");
+  var s=document.createElement("select");Object.keys(STL).forEach(function(k){var op=document.createElement("option");op.value=k;op.textContent=STL[k];if(o.status===k)op.selected=true;s.appendChild(op)});s.style.marginTop="8px";s.onchange=function(){fetch(U+"/rest/v1/asmart_orders?id=eq."+o.id,{method:"PATCH",headers:Object.assign(H(true),{Prefer:"return=minimal"}),body:JSON.stringify({status:s.value})}).then(chk).catch(function(e){alert(e.message)})};
+  d.append(h,n,it,s);l.appendChild(d)})}).catch(function(e){l.textContent="অর্ডার দেখানো যাচ্ছে না: "+e.message+" (SQL চালানো হয়েছে কিনা দেখুন)"})}
+$("orf").onclick=orders;
+
 function init(){return fetch(U+"/rest/v1/rpc/is_shop_admin",{method:"POST",headers:H(true),body:"{}"}).then(function(r){return r.ok?r.json():false}).then(function(ok){
   if(ok!==true){T=null;try{sessionStorage.removeItem("asm_t")}catch(e){}throw new Error("এই অ্যাকাউন্টে দোকান বদলানোর অনুমতি নেই (অথবা SQL চালানো হয়নি)।")}
   return fetch(U+"/rest/v1/asmart_site?key=eq.main&select=data",{headers:H()}).then(chk).then(function(r){return r.json()})}).then(function(j){
   var d=(j&&j[0]&&j[0].data)||{};var A0=window.ASM||{},def={name:A0.name,tag:A0.tag,phone:A0.phone,address:A0.address,bkash:A0.bkash,nagad:A0.nagad,hours:A0.hours};D={settings:Object.assign({},def,d.settings||{}),cats:d.cats||JSON.parse(JSON.stringify(A0.cats||[])),products:d.products||JSON.parse(JSON.stringify(A0.products||[]))};
-  if(!d.products)window.ASM_FIRST=true;draw();show(true)})}
+  if(!d.products)window.ASM_FIRST=true;draw();show(true);orders()})}
 function up(file,cb){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1000,w=img.width,h=img.height,k=Math.min(1,m/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
  c.toBlob(function(b){var n=Date.now().toString(36)+Math.random().toString(36).slice(2,7)+".jpg";fetch(U+"/storage/v1/object/asmart/"+n,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+T,"Content-Type":"image/jpeg"},body:b}).then(chk).then(function(){cb(null,U+"/storage/v1/object/public/asmart/"+n)}).catch(cb)},"image/jpeg",.84);URL.revokeObjectURL(u)};img.onerror=function(){cb(new Error("ছবি পড়া যায়নি"))};img.src=u}
 function bg(el,u){if(u)el.style.backgroundImage="url('"+u.replace(/'/g,"%27")+"')"}
