@@ -180,6 +180,32 @@ header{box-shadow:0 8px 24px -18px rgba(10,42,102,.6)}.sr{box-shadow:0 4px 14px 
 @media(prefers-reduced-motion:no-preference){.card,.bt,.why div,.btn{transition:transform .25s,box-shadow .25s,background .25s}.slt{scroll-behavior:smooth}}
 ::selection{background:#2f8cff;color:#fff}
 
+
+/* Modern consistent line icons */
+.bgr svg,.sr button svg,.cb svg,.bn svg,.stt svg,.wa svg{
+ width:23px;height:23px;display:block;fill:none;stroke:currentColor;
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
+.bgr{display:grid;place-items:center}
+.bgr svg{width:28px;height:28px}
+.sr button{display:grid;place-items:center}
+.cb{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.cb svg{width:20px;height:20px;flex:none}
+.bn{box-shadow:0 -8px 28px rgba(20,35,60,.12);border-top:1px solid #e7edf5}
+.bn a{gap:4px!important;padding:5px 2px 3px;border-radius:13px;color:#65748b!important}
+.bn a:active{background:#edf5ff}
+.bn i{width:36px;height:30px;display:grid;place-items:center;color:#64748b}
+.bn i svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bn a[data-a="home"] i,.bn a[data-a="cart"] i{color:var(--y)}
+.bn u{font-style:normal}
+#stt{font-size:0}
+#stt:before{content:"";width:22px;height:22px;display:block;border:2px solid currentColor;border-radius:5px}
+@media(max-width:820px){
+ .bn{padding:8px 5px calc(8px + env(safe-area-inset-bottom,0px))}
+ .bn a{font-size:11px;min-width:0}
+ .bn i{height:29px}
+ .bn a span{font-size:11px}
+}
 /* Mobile layout and uncropped banner fix */
 .slt{align-items:stretch;min-width:0}
 .slt>div{flex:0 0 100%;min-width:0}
@@ -218,9 +244,9 @@ header{box-shadow:0 8px 24px -18px rgba(10,42,102,.6)}.sr{box-shadow:0 4px 14px 
 
 </style></head><body>
 <div class="top"><div class="w"><span id="tp"></span><a class="tl" id="trk" href="#" target="_blank" rel="noopener">📦 অর্ডার ট্র্যাক</a><span class="soc" id="soc"></span></div></div>
-<header><div class="w mh"><button class="bgr" id="bgr" aria-label="মেনু">☰</button><a class="lg" href="#"><span class="lgm" id="lgm"><svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ab8ff"/><stop offset="1" stop-color="#2f8cff"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b0b0c"/><rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="url(#gg)" stroke-width="2"/><path d="M19 22l4 5 5-8 4 8 5-8 4 8 4-5-2 10H21z" fill="url(#gg)"/><text x="32" y="50" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="21" fill="url(#gg)">AS</text></svg></span><div><b id="lgn">AS MART BD</b><small>অনলাইন শপ</small></div></a>
-<form class="sr" onsubmit="return false"><input id="q" placeholder="ইলেকট্রনিক্স বা পোশাক খুঁজুন…" aria-label="পণ্য খুঁজুন"><button aria-label="খুঁজুন">🔍</button></form>
-<button class="cb lgb" type="button" aria-label="Language">English</button><button class="cb ic" id="whb" aria-label="পছন্দের তালিকা">♡<span id="wc">0</span></button><button class="cb ic" id="acb" aria-label="অ্যাকাউন্ট">👤 <span id="accd" style="background:none;color:inherit;padding:0;margin:0">লগইন</span></button><button class="cb" id="cb">🛒<span class="ct"> কার্ট</span><span id="cn">0</span></button></div>
+<header><div class="w mh"><button class="bgr" id="bgr" aria-label="মেনু"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="lg" href="#"><span class="lgm" id="lgm"><svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ab8ff"/><stop offset="1" stop-color="#2f8cff"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b0b0c"/><rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="url(#gg)" stroke-width="2"/><path d="M19 22l4 5 5-8 4 8 5-8 4 8 4-5-2 10H21z" fill="url(#gg)"/><text x="32" y="50" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="21" fill="url(#gg)">AS</text></svg></span><div><b id="lgn">AS MART BD</b><small>অনলাইন শপ</small></div></a>
+<form class="sr" onsubmit="return false"><input id="q" placeholder="ইলেকট্রনিক্স বা পোশাক খুঁজুন…" aria-label="পণ্য খুঁজুন"><button aria-label="খুঁজুন"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></form>
+<button class="cb lgb" type="button" aria-label="Language">English</button><button class="cb ic" id="whb" aria-label="পছন্দের তালিকা"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 10-8.8 10s-8.8-4.9-8.8-10A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span id="wc">0</span></button><button class="cb ic" id="acb" aria-label="অ্যাকাউন্ট"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span id="accd" style="background:none;color:inherit;padding:0;margin:0">লগইন</span></button><button class="cb" id="cb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="ct"> কার্ট</span><span id="cn">0</span></button></div>
 <nav><div class="w"><a class="h" href="#">হোম</a><a href="#cat">বিভাগ</a><a href="#shop">সব পণ্য</a><a href="#pay">পেমেন্ট</a><a href="#pay">যোগাযোগ</a></div></nav></header>
 
 
@@ -260,7 +286,7 @@ header{box-shadow:0 8px 24px -18px rgba(10,42,102,.6)}.sr{box-shadow:0 4px 14px 
 <div><b>প্রয়োজনীয় লিংক</b><br><a href="#">হোম</a><a href="#shop">সব পণ্য</a><a href="#pay">পেমেন্ট</a><a href="#" id="pl1">রিটার্ন ও রিফান্ড নীতি</a><a href="#" id="trk2" target="_blank" rel="noopener">অর্ডার ট্র্যাক</a><a href="#faq">প্রশ্ন-উত্তর</a><a href="#pay">যোগাযোগ</a></div>
 <div><b>বিভাগ</b><div id="fcat"></div></div>
 <div class="cr">© 2026 <span id="cp">AS MART BD</span>. সব অধিকার সংরক্ষিত।</div></div></footer>
-<nav class="bn" aria-label="নিচের মেনু"><a href="#" data-a="home"><i>🏠</i>হোম</a><a href="#" id="bcl" data-a="call"><i>📞</i>কল</a><a href="#" data-a="wa" id="bwa"><i>💬</i>WhatsApp</a><a href="#" data-a="cart"><i>🛒<u id="cn2">০</u></i>কার্ট</a><a href="#" data-a="acc"><i>👤</i><span id="accl">লগইন</span></a></nav>
+<nav class="bn" aria-label="নিচের মেনু"><a href="#" data-a="home"><i><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></i>হোম</a><a href="#" id="bcl" data-a="call"><i><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2A17 17 0 0 1 3 5c0-1 1-2 2-2z"/></svg></i>কল</a><a href="#" data-a="wa" id="bwa"><i><svg viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8 8.5c1 3 3 5 6 6l1.2-1.4"/></svg></i>WhatsApp</a><a href="#" data-a="cart"><i><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><u id="cn2">০</u></i>কার্ট</a><a href="#" data-a="acc"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></i><span id="accl">লগইন</span></a></nav>
 <button class="stt" id="stt" aria-label="কার্ট খুলুন">🛒 মোট<b id="stv">৳0</b></button>
 <div id="pol" role="dialog" aria-label="নীতি"><div class="pdb" style="display:block;max-width:560px"><button class="pdx" id="polx" aria-label="বন্ধ">✕</button><h2 style="margin-top:0">রিটার্ন ও রিফান্ড নীতি</h2><div id="polt" style="white-space:pre-line;color:#444"></div></div></div>
 <a class="wa cl" id="cl" href="#" aria-label="কল">📞</a><a class="wa" id="wa" href="#" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
