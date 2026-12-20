@@ -182,6 +182,24 @@ header{box-shadow:0 8px 24px -18px rgba(10,42,102,.6)}.sr{box-shadow:0 4px 14px 
 
 
 .soc a{width:36px;height:36px;border-radius:12px;background:#edf4ff;color:#246fd1;display:grid;place-items:center;transition:transform .18s ease,background .18s ease,color .18s ease}.soc a:hover{transform:translateY(-2px);background:#246fd1;color:#fff}.soc a[aria-label="fb"]{background:#1877f2;color:#fff}.soc a[aria-label="yt"]{background:#ffeded;color:#e62117}.soc a[aria-label="ig"]{background:#f7eafa;color:#b52d91}.soc a[aria-label="tt"]{background:#e9edf2;color:#111}.soc a[aria-label="wa"]{background:#e6f8ee;color:#159b55}.soc a svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}footer .soc a{padding:0}
+
+/* Payment brand cards: clean logo lockups and mobile-safe numbers */
+.info{align-items:stretch;min-width:0}
+.info>.box{min-width:0;overflow:hidden;padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px}
+.info .pb{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:7px 16px;border-radius:14px;margin:0 0 4px;font-size:19px;letter-spacing:0}
+.info .paymark{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#fff;color:inherit;font:900 21px Arial,sans-serif;line-height:1;flex:none}
+.info .pb.bk{background:#e2136e;color:#fff}
+.info .pb.ng{background:#f58220;color:#fff}
+.info .pb.ng .paymark{font-size:18px}
+.info .box h3{margin:0 0 2px;font-size:15px}
+.info .num{max-width:100%;font-size:clamp(19px,5vw,25px);line-height:1.3;letter-spacing:.2px;overflow-wrap:anywhere;word-break:break-word}
+.info .cp{min-height:34px;padding:5px 17px;font-size:14px;background:#f7f9fc}
+@media(max-width:820px){
+ .info{grid-template-columns:minmax(0,1fr);gap:14px}
+ .info>.box{width:100%;border-radius:20px}
+ .info .num{font-size:clamp(20px,6vw,25px)}
+}
+
 /* Modern consistent line icons */
 .bgr svg,.sr button svg,.cb svg,.bn svg,.stt svg,.wa svg{
  width:23px;height:23px;display:block;fill:none;stroke:currentColor;
@@ -277,8 +295,8 @@ header{box-shadow:0 8px 24px -18px rgba(10,42,102,.6)}.sr{box-shadow:0 4px 14px 
 <details><summary>অর্ডারের অবস্থা কীভাবে জানব?</summary><p>ওপরের "অর্ডার ট্র্যাক" চাপলে WhatsApp খুলবে, সেখানে মোবাইল নম্বর লিখে পাঠান।</p></details></div>
 <div class="wy"><div><h2>অর্ডার করবেন কীভাবে?</h2><p>পণ্য কার্টে রাখুন, নাম-ঠিকানা দিন। অর্ডার সরাসরি আমাদের WhatsApp-এ চলে আসবে, আমরা কনফার্ম করব।</p></div><a class="btn" id="wl" href="#">WhatsApp-এ কথা বলুন</a></div>
 <div class="sh" id="pay"><div><small>Payment & Contact</small><h2>পেমেন্ট ও যোগাযোগ</h2></div></div><div class="info">
-<div class="box"><span class="pb bk">bKash</span><h3>Send Money</h3><div class="num" id="bk"></div><button class="cp" data-c="bk">কপি</button></div>
-<div class="box"><span class="pb ng">Nagad</span><h3>Send Money</h3><div class="num" id="ng"></div><button class="cp" data-c="ng">কপি</button></div>
+<div class="box"><span class="pb bk"><span class="paymark" aria-hidden="true">b</span><span>bKash</span></span><h3>Send Money</h3><div class="num" id="bk"></div><button class="cp" data-c="bk">কপি</button></div>
+<div class="box"><span class="pb ng"><span class="paymark" aria-hidden="true">N</span><span>Nagad</span></span><h3>Send Money</h3><div class="num" id="ng"></div><button class="cp" data-c="ng">কপি</button></div>
 <div class="box"><span class="pb wa2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>&nbsp;Call / WhatsApp</span><h3>অর্ডার ও সাপোর্ট</h3><div class="num" id="ph"></div><button class="cp" data-c="ph">কপি</button><p style="margin:8px 0 0;color:var(--m);font-size:14px" id="hr"></p></div></div>
 <p class="empty">টাকা পাঠানোর পর ট্রানজেকশন আইডি WhatsApp-এ জানান।</p></div>
 <section class="hot"><div class="w"><div><small>Hotline</small><b id="hn"></b></div><a class="btn" id="hc" href="#">📞 কল করুন</a><a class="btn o2" id="hw" href="#" target="_blank" rel="noopener">💬 WhatsApp</a></div></section>
