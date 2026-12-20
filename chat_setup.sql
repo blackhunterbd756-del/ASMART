@@ -60,6 +60,16 @@ begin
   end if;
   insert into public.asmart_chat_messages(chat_id,sender,body)
   values(p_chat_id,'customer',trim(p_body));
+  -- Basic FAQ auto-reply (not generative AI)
+  if lower(p_body) like '%দাম%' or lower(p_body) like '%price%' then
+    insert into public.asmart_chat_messages(chat_id,sender,body) values(p_chat_id,'bot','পণ্যের বর্তমান দাম জানতে পণ্যের নাম লিখুন। বিস্তারিত জানতে অ্যাডমিন শিগগিরই উত্তর দেবেন।');
+  elsif lower(p_body) like '%ডেলিভারি%' or lower(p_body) like '%delivery%' then
+    insert into public.asmart_chat_messages(chat_id,sender,body) values(p_chat_id,'bot','ডেলিভারি চার্জ ও সময় এলাকা অনুযায়ী ভিন্ন হতে পারে। আপনার এলাকা লিখুন, অ্যাডমিন নিশ্চিত করবেন।');
+  elsif lower(p_body) like '%রিটার্ন%' or lower(p_body) like '%ফেরত%' or lower(p_body) like '%return%' then
+    insert into public.asmart_chat_messages(chat_id,sender,body) values(p_chat_id,'bot','রিটার্ন/রিফান্ডের নিয়ম জানতে অর্ডার নম্বরসহ লিখুন। অ্যাডমিন নীতিমালা অনুযায়ী সাহায্য করবেন।');
+  elsif lower(p_body) like '%পেমেন্ট%' or lower(p_body) like '%payment%' or lower(p_body) like '%বিকাশ%' or lower(p_body) like '%নগদ%' then
+    insert into public.asmart_chat_messages(chat_id,sender,body) values(p_chat_id,'bot','পেমেন্ট পদ্ধতি নিশ্চিত করতে আপনার অর্ডারের তথ্য লিখুন। অ্যাডমিন উত্তর দেবেন।');
+  end if;
   update public.asmart_chats set updated_at=now() where id=p_chat_id;
   return true;
 end $$;
