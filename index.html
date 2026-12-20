@@ -555,4 +555,40 @@ function merge(d){var A=window.ASM;if(!d)return;var st=d.settings||{};["name","t
 var t=setTimeout(go,2500);
 try{fetch(U+"/rest/v1/asmart_site?key=eq.main&select=data",{headers:{apikey:K}}).then(function(r){return r.ok?r.json():[]}).then(function(j){if(j&&j[0])merge(j[0].data)}).catch(function(){}).then(function(){clearTimeout(t);go()})}catch(e){go()}})();
 </script><script src="i18n.js"></script>
+<style>
+#asmChatFab{position:fixed;right:16px;bottom:22px;z-index:9998;border:0;border-radius:50px;background:#2f8cff;color:#fff;padding:14px 18px;font:700 16px inherit;box-shadow:0 5px 20px #0003;cursor:pointer}
+#asmChatBox{position:fixed;right:12px;bottom:82px;width:min(360px,calc(100vw - 24px));height: min(490px,70vh);z-index:9999;background:#fff;border:1px solid #dce4f1;border-radius:18px;box-shadow:0 10px 40px #0003;display:none;overflow:hidden;font-family:inherit;color:#151515}
+#asmChatBox.open{display:flex;flex-direction:column}#asmChatHead{background:#12306b;color:white;padding:12px 14px;display:flex;align-items:center;gap:8px}
+#asmChatHead b{flex:1}#asmChatClose{background:transparent;color:white;border:0;font-size:24px}
+#asmChatMsgs{flex:1;overflow:auto;padding:12px;background:#f2f6fc}
+.asmChatMsg{max-width:88%;padding:9px 11px;border-radius:12px;margin:7px 0;background:white;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.asmChatMsg.mine{margin-left:auto;background:#dcecff}.asmChatMsg small{display:block;color:#667085;font-size:11px}
+#asmChatForm{padding:10px;border-top:1px solid #e4e8ef;display:flex;gap:7px}
+#asmChatForm input{min-width:0;flex:1;padding:11px;border:1px solid #ccd5e2;border-radius:10px;font:inherit}
+#asmChatForm button,#asmChatStart button{background:#2f8cff;color:#fff;border:0;border-radius:10px;padding:10px 13px;font:inherit}
+#asmChatStart{padding:14px}#asmChatStart input{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:10px;margin:10px 0;font:inherit}
+#asmChatHint{font-size:12px;color:#667085;padding:0 12px 8px}
+</style>
+<button id="asmChatFab" type="button">💬 চ্যাট করুন</button>
+<section id="asmChatBox" aria-label="কাস্টমার চ্যাট">
+ <div id="asmChatHead"><b>AS MART BD · সহায়তা</b><button id="asmChatClose" type="button" aria-label="বন্ধ">×</button></div>
+ <div id="asmChatStart"><p>আপনার নাম লিখে কথা শুরু করুন।</p><input id="asmChatName" maxlength="80" placeholder="আপনার নাম"><button id="asmChatBegin" type="button">চ্যাট শুরু</button></div>
+ <div id="asmChatMsgs" style="display:none"></div><div id="asmChatHint">মেসেজের উত্তর অ্যাডমিন দেবেন। কিছু সাধারণ প্রশ্নে স্বয়ংক্রিয় উত্তর আসতে পারে।</div>
+ <form id="asmChatForm" style="display:none"><input id="asmChatText" maxlength="1500" placeholder="মেসেজ লিখুন…" autocomplete="off"><button type="submit">পাঠান</button></form>
+</section>
+<script>
+(function(){
+var CU="https://prpzuxywmndbgbzklkdz.supabase.co",CK="sb_publishable_qkDMD8IJAXPePPVNjTLibg_AsE04g0P",state=null;
+var $c=function(id){return document.getElementById(id)};
+function rpc(name,args){return fetch(CU+"/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:CK,"Content-Type":"application/json"},body:JSON.stringify(args)}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(t||"চ্যাট সংযোগ হয়নি")});return r.json()})}
+try{state=JSON.parse(localStorage.getItem("asmart_chat")||"null")}catch(e){}
+function showChat(){ $c("asmChatBox").classList.add("open"); if(state){$c("asmChatStart").style.display="none";$c("asmChatMsgs").style.display="block";$c("asmChatForm").style.display="flex";refresh()} }
+function refresh(){if(!state)return;rpc("asmart_chat_messages",{p_chat_id:state.chat_id,p_token:state.token}).then(function(rows){var box=$c("asmChatMsgs"),old=box.scrollTop,atBottom=box.scrollHeight-box.clientHeight-old<40;box.textContent="";rows.forEach(function(m){var d=document.createElement("div");d.className="asmChatMsg"+(m.sender==="customer"?" mine":"");var who=document.createElement("small");who.textContent=m.sender==="customer"?"আপনি":m.sender==="bot"?"স্বয়ংক্রিয় উত্তর":"AS MART BD";var body=document.createElement("div");body.textContent=m.body;d.append(who,body);box.appendChild(d)});if(atBottom)box.scrollTop=box.scrollHeight}).catch(function(){})}
+$c("asmChatFab").onclick=showChat;$c("asmChatClose").onclick=function(){$c("asmChatBox").classList.remove("open")};
+$c("asmChatBegin").onclick=function(){var n=$c("asmChatName").value.trim();if(!n){$c("asmChatName").focus();return} $c("asmChatBegin").disabled=true;rpc("asmart_chat_start",{p_name:n}).then(function(v){state=v;localStorage.setItem("asmart_chat",JSON.stringify(state));showChat()}).catch(function(e){alert("চ্যাট শুরু হয়নি। ডেটাবেস সেটআপ হয়েছে কি না দেখুন।")}).then(function(){$c("asmChatBegin").disabled=false})};
+$c("asmChatForm").onsubmit=function(e){e.preventDefault();var v=$c("asmChatText").value.trim();if(!v||!state)return;var b=$c("asmChatForm").querySelector("button");b.disabled=true;rpc("asmart_chat_send",{p_chat_id:state.chat_id,p_token:state.token,p_body:v}).then(function(){$c("asmChatText").value="";refresh()}).catch(function(){alert("মেসেজ পাঠানো যায়নি। আবার চেষ্টা করুন।")}).then(function(){b.disabled=false})};
+setInterval(function(){if(state&&$c("asmChatBox").classList.contains("open"))refresh()},5000);
+if(state){$c("asmChatStart").style.display="none";$c("asmChatMsgs").style.display="block";$c("asmChatForm").style.display="flex"}
+})();
+</script>
 </body></html>
