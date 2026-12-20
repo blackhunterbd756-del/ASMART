@@ -140,4 +140,4 @@ grant execute on function public.asmart_chat_admin_close(uuid) to authenticated;
 
 -- Replace this email with the SAME email used for the existing AS MART BD admin login.
 -- Do not put your password here.
--- insert into public.asmart_chat_admins(email) values (lower('YOUR-EXISTING-ADMIN-EMAIL'));
+insert into public.asmart_chat_admins(email) values (lower('sksagorvaibd907@gmail.com')) on conflict (email) do nothing;
