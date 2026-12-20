@@ -1,5 +1,5 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>AS MART – অ্যাডমিন</title>
+<title>AS MART BD – অ্যাডমিন</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://prpzuxywmndbgbzklkdz.supabase.co; base-uri 'self'; form-action 'none'">
 <style>
 :root{--k:#0b0b0c;--y:#2f8cff;--bg:#f4f2ec;--c:#fff;--t:#141414;--m:#6b6b66;--l:#e3dfd2;--r:#c8312b;--g:#1a7f45}
@@ -20,7 +20,7 @@ input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--l);bor
 .hid{display:none}small{color:var(--m)}
 .chk{display:flex;gap:8px;align-items:center;margin-top:10px}.chk input{width:auto}
 </style></head><body>
-<header><div class="w"><b>AS MART</b><span>অ্যাডমিন</span><div class="sp"></div><button class="btn s d" id="lo" hidden>লগআউট</button></div></header>
+<header><div class="w"><b>AS MART BD</b><span>অ্যাডমিন</span><div class="sp"></div><button class="btn s d" id="lo" hidden>লগআউট</button></div></header>
 <div class="w">
 <div class="card" id="lg"><h2>লগইন</h2><p style="margin:0 0 8px;color:var(--m)">শুধু দোকানের মালিক/অ্যাডমিন ঢুকতে পারবেন।</p>
 <label for="em">ইমেইল</label><input id="em" type="email" autocomplete="username"><label for="pw">পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password">
@@ -64,7 +64,7 @@ function up(file,cb){var img=new Image(),u=URL.createObjectURL(file);img.onload=
 function bg(el,u){if(u)el.style.backgroundImage="url('"+u.replace(/'/g,"%27")+"')"}
 function input(v,ph,cls,fn,type){var i=document.createElement("input");i.value=v==null?"":v;if(ph)i.placeholder=ph;if(type)i.type=type;if(type==="number")i.inputMode="numeric";i.oninput=function(){fn(i.value)};return i}
 function lab(t){var l=document.createElement("label");l.textContent=t;return l}
-function draw(){var S=D.settings;$("s_name").value=S.name||"AS MART";$("s_tag").value=S.tag||"";$("s_phone").value=S.phone||"";$("s_addr").value=S.address||"";$("s_bk").value=S.bkash||"";$("s_ng").value=S.nagad||"";$("s_hr").value=S.hours||"";$("s_fb").value=S.fb||"";$("s_br").value=S.brands||"";drb();$("s_ig").value=S.ig||"";$("s_yt").value=S.yt||"";$("s_tt").value=S.tt||"";$("s_pol").value=S.policy||"";
+function draw(){var S=D.settings;$("s_name").value=S.name||"AS MART BD";$("s_tag").value=S.tag||"";$("s_phone").value=S.phone||"";$("s_addr").value=S.address||"";$("s_bk").value=S.bkash||"";$("s_ng").value=S.nagad||"";$("s_hr").value=S.hours||"";$("s_fb").value=S.fb||"";$("s_br").value=S.brands||"";drb();$("s_ig").value=S.ig||"";$("s_yt").value=S.yt||"";$("s_tt").value=S.tt||"";$("s_pol").value=S.policy||"";
  var lp=$("lgp");lp.style.backgroundImage="";lp.textContent="AS";bg(lp,S.logo);if(S.logo)lp.textContent="";
  var cl=$("cl");cl.innerHTML="";D.cats.forEach(function(c,i){var r=document.createElement("div");r.className="row";r.style.gridTemplateColumns="70px 1fr auto";r.style.margin="8px 0";r.appendChild(input(c[1],"",0,function(v){c[1]=v}));r.appendChild(input(c[0],"বিভাগের নাম",0,function(v){c[0]=v}));var x=document.createElement("button");x.className="btn x s";x.textContent="মুছুন";x.onclick=function(){D.cats.splice(i,1);draw()};r.appendChild(x);cl.appendChild(r)});
  var pl=$("pl");pl.innerHTML="";$("pc").textContent="("+D.products.length+"টি)";
