@@ -225,6 +225,21 @@ header{box-shadow:0 8px 24px -18px rgba(10,42,102,.6)}.sr{box-shadow:0 4px 14px 
  .bn i{height:29px}
  .bn a span{font-size:11px}
 }
+
+/* Final hero/banner slider sizing fix */
+#slw .sl{background:#f4f7fc!important;overflow:hidden}
+#slw .slt{align-items:stretch!important;min-height:0!important}
+#slw .slt>div:not(.hero){flex:0 0 100%!important;width:100%!important;min-width:100%!important;height:auto!important;aspect-ratio:16/8!important;min-height:0!important;max-height:none!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:#f4f7fc!important}
+#slw .slt>div:not(.hero)>img{display:block!important;flex:0 0 100%!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;background:#f4f7fc!important}
+#slw .slt>.hero{flex:0 0 100%!important;width:100%!important;min-width:100%!important}
+#slw .slt>.hero .w{width:100%;max-width:100%}
+#slw .dots{z-index:3}
+@media(max-width:820px){
+ #slw .slt>div:not(.hero){aspect-ratio:16/9!important}
+ #slw .slt>div:not(.hero)>img{object-fit:contain!important}
+ #slw .sl{border-radius:18px}
+}
+
 /* Mobile layout and uncropped banner fix */
 .slt{align-items:stretch;min-width:0}
 .slt>div{flex:0 0 100%;min-width:0}
