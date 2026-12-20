@@ -102,8 +102,21 @@ footer .w{grid-template-columns:1.4fr 1fr 1fr!important}
  .bn a{flex:1;text-align:center;text-decoration:none;color:var(--t);font:600 11px "Hind Siliguri",sans-serif;display:flex;flex-direction:column;align-items:center;gap:1px}
  .bn i{font-style:normal;font-size:20px;position:relative;line-height:1.2}.bn u{position:absolute;top:-4px;right:-10px;background:var(--y);color:#fff;border-radius:99px;font:700 10px sans-serif;padding:0 5px;text-decoration:none}
  body{padding-bottom:62px}.wa{display:none}.stt{top:44%}footer .w{grid-template-columns:1fr!important}}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}.acts .add{margin-top:0;padding:9px 4px;font-size:13px}.add.ob{background:var(--y);color:#fff}.add.ob:hover:not([disabled]){background:var(--k)}
+.hs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}.hs .card{flex:0 0 172px;scroll-snap-align:start}
+.sl{position:relative;border-radius:22px;overflow:hidden;background:#000}.slt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slt::-webkit-scrollbar{display:none}
+.slt img{flex:0 0 100%;width:100%;aspect-ratio:16/6;object-fit:cover;scroll-snap-align:start;display:block}
+.sn{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;cursor:pointer}.sn.l{left:10px}.sn.r{right:10px}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dots button{width:8px;height:8px;border-radius:99px;border:0;background:#fff8;padding:0;cursor:pointer}.dots button.on{background:var(--y);width:22px}
+.brc{display:flex;flex-wrap:wrap;gap:10px}.brc span{background:#fff;border:1px solid var(--l);border-radius:12px;padding:10px 18px;font:700 15px Sora,sans-serif;letter-spacing:.3px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.why div{background:#fff;border:1px solid var(--l);border-radius:16px;padding:16px;color:var(--m)}.why b{display:block;color:var(--t);margin-bottom:2px}
+.faq details{background:#fff;border:1px solid var(--l);border-radius:14px;padding:4px 16px;margin-bottom:10px}.faq summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}.faq summary:after{content:"+";color:var(--y);font-size:20px}.faq details[open] summary:after{content:"−"}.faq p{margin:0 0 12px;color:var(--m)}
+.tl{color:#d8d6cc;text-decoration:none;font-size:13px}.tl:hover{color:var(--y)}
+.cl{background:var(--y)!important;bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 66px)}
+@media(max-width:820px){.cl{display:none}.slt img{aspect-ratio:16/8}.hs .card{flex-basis:150px}}
 </style></head><body>
-<div class="top"><div class="w"><span id="tp"></span><span class="soc" id="soc"></span></div></div>
+<div class="top"><div class="w"><span id="tp"></span><a class="tl" id="trk" href="#" target="_blank" rel="noopener">📦 অর্ডার ট্র্যাক</a><span class="soc" id="soc"></span></div></div>
 <header><div class="w mh"><a class="lg" href="#"><span class="lgm" id="lgm"><svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ab8ff"/><stop offset="1" stop-color="#2f8cff"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b0b0c"/><rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="url(#gg)" stroke-width="2"/><path d="M19 22l4 5 5-8 4 8 5-8 4 8 4-5-2 10H21z" fill="url(#gg)"/><text x="32" y="50" text-anchor="middle" font-family="Sora,Arial,sans-serif" font-weight="800" font-size="21" fill="url(#gg)">AS</text></svg></span><div><b id="lgn">AS MART</b><small>অনলাইন শপ</small></div></a>
 <form class="sr" onsubmit="return false"><input id="q" placeholder="ইলেকট্রনিক্স বা পোশাক খুঁজুন…" aria-label="পণ্য খুঁজুন"><button aria-label="খুঁজুন">🔍</button></form>
 <button class="cb" id="cb">🛒 কার্ট<span id="cn">০</span></button></div>
@@ -113,11 +126,22 @@ footer .w{grid-template-columns:1.4fr 1fr 1fr!important}
 <div class="stats"><div><b>COD</b><span>ক্যাশ অন ডেলিভারি</span></div><div><b>bKash • Nagad</b><span>নিরাপদ পেমেন্ট</span></div><div><b>24/7</b><span>WhatsApp সাপোর্ট</span></div></div></div>
 <div class="vis" aria-hidden="true"><div class="o1">🎧</div><div class="o2">👔</div><div class="o3">⌚</div><img id="bn" alt="" hidden></div></div></section>
 <section class="tr"><div class="w"><div class="ti"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><span><b>দ্রুত ডেলিভারি</b>সারা বাংলাদেশ</span></div><div class="ti"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><b>নিরাপদ পেমেন্ট</b>বিকাশ, নগদ, ক্যাশ</span></div><div class="ti"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.6L7.5 21l4.5-2.6 4.5 2.6-1.3-7.4"/><path d="M9.8 9l1.6 1.6 2.9-3"/></svg></span><span><b>মানসম্মত পণ্য</b>যাচাই করে সরবরাহ</span></div><div class="ti"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a5 5 0 010 10H8"/><path d="M8 4L4 8l4 4"/></svg></span><span><b>সহজ রিটার্ন</b>সমস্যা হলে জানান</span></div></div></section>
+<section class="w" id="slw" hidden style="margin-top:18px"><div class="sl"><div class="slt" id="slt"></div><button class="sn l" id="slp" aria-label="আগের">‹</button><button class="sn r" id="sln" aria-label="পরের">›</button><div class="dots" id="dots"></div></div></section>
 <div class="w">
 <div class="sh" id="cat"><div><small>Categories</small><h2>বিভাগ অনুযায়ী কিনুন</h2></div></div>
 <div class="big" id="big"></div>
+<div id="rows"></div>
 <div class="sh" id="shop"><div><small>Products</small><h2 id="st">সব পণ্য</h2></div><select id="so" aria-label="সাজান"><option value="">সাজান: ডিফল্ট</option><option value="a">দাম: কম থেকে বেশি</option><option value="d">দাম: বেশি থেকে কম</option><option value="o">সবচেয়ে বেশি ছাড়</option></select></div>
 <div class="grid" id="gr"></div>
+<div id="brw" hidden><div class="sh"><div><small>Brands</small><h2>আমাদের ব্র্যান্ড</h2></div></div><div class="brc" id="brc"></div></div>
+<div class="sh"><div><small>Why us</small><h2>কেন AS MART থেকে কিনবেন?</h2></div></div>
+<div class="why"><div><b>✔ মানসম্মত পণ্য</b>যাচাই করে সরবরাহ করা হয়।</div><div><b>💬 সরাসরি কথা</b>অর্ডারের আগে-পরে WhatsApp-এ সাহায্য।</div><div><b>💵 ক্যাশ অন ডেলিভারি</b>পণ্য হাতে পেয়ে টাকা দিন।</div><div><b>↩ সহজ রিটার্ন</b>সমস্যা হলে জানান, সমাধান করা হবে।</div></div>
+<div class="sh" id="faq"><div><small>FAQ</small><h2>সাধারণ প্রশ্ন ও উত্তর</h2></div></div>
+<div class="faq"><details><summary>কীভাবে অর্ডার করব?</summary><p>পণ্যের নিচে "কার্টে" বা "অর্ডার" চাপুন। নাম, মোবাইল নম্বর ও ঠিকানা দিয়ে "WhatsApp-এ অর্ডার পাঠান" চাপুন। আমরা WhatsApp-এ কনফার্ম করব।</p></details>
+<details><summary>পেমেন্ট কীভাবে করব?</summary><p>বিকাশ বা নগদে Send Money করতে পারেন, অথবা ক্যাশ অন ডেলিভারি। নম্বর "পেমেন্ট ও যোগাযোগ" অংশে আছে। টাকা পাঠালে ট্রানজেকশন আইডি WhatsApp-এ জানান।</p></details>
+<details><summary>ডেলিভারি চার্জ ও কত দিন লাগবে?</summary><p>এলাকা অনুযায়ী ডেলিভারি চার্জ ও সময় আলাদা। অর্ডারের পর WhatsApp-এ আমরা জানিয়ে দেব।</p></details>
+<details><summary>পণ্যে সমস্যা থাকলে কী করব?</summary><p>পণ্য হাতে পেয়ে দেখে নিন। সমস্যা থাকলে ছবিসহ WhatsApp-এ জানান। বিস্তারিত নিচের "রিটার্ন ও রিফান্ড নীতি"-তে।</p></details>
+<details><summary>অর্ডারের অবস্থা কীভাবে জানব?</summary><p>ওপরের "অর্ডার ট্র্যাক" চাপলে WhatsApp খুলবে, সেখানে মোবাইল নম্বর লিখে পাঠান।</p></details></div>
 <div class="wy"><div><h2>অর্ডার করবেন কীভাবে?</h2><p>পণ্য কার্টে রাখুন, নাম-ঠিকানা দিন। অর্ডার সরাসরি আমাদের WhatsApp-এ চলে আসবে, আমরা কনফার্ম করব।</p></div><a class="btn" id="wl" href="#">WhatsApp-এ কথা বলুন</a></div>
 <div class="sh" id="pay"><div><small>Payment & Contact</small><h2>পেমেন্ট ও যোগাযোগ</h2></div></div><div class="info">
 <div class="box"><span class="pb bk">bKash</span><h3>Send Money</h3><div class="num" id="bk"></div><button class="cp" data-c="bk">কপি</button></div>
@@ -126,13 +150,13 @@ footer .w{grid-template-columns:1.4fr 1fr 1fr!important}
 <p class="empty">টাকা পাঠানোর পর ট্রানজেকশন আইডি WhatsApp-এ জানান।</p></div>
 <footer><div class="w"><div><div class="fl"><span id="flm"></span><div class="lgt" id="lgt2">AS MART</div></div><p style="margin:8px 0">স্মার্ট কেনাকাটা, সুখী জীবনের শুরু এখানেই।</p>
 <div class="fc">📍 <span id="f2"></span></div><div class="fc">📞 <span id="f1"></span></div><div class="soc" id="soc2" style="margin-top:10px"></div></div>
-<div><b>প্রয়োজনীয় লিংক</b><br><a href="#">হোম</a><a href="#shop">সব পণ্য</a><a href="#pay">পেমেন্ট</a><a href="#" id="pl1">রিটার্ন ও রিফান্ড নীতি</a><a href="#pay">যোগাযোগ</a></div>
+<div><b>প্রয়োজনীয় লিংক</b><br><a href="#">হোম</a><a href="#shop">সব পণ্য</a><a href="#pay">পেমেন্ট</a><a href="#" id="pl1">রিটার্ন ও রিফান্ড নীতি</a><a href="#" id="trk2" target="_blank" rel="noopener">অর্ডার ট্র্যাক</a><a href="#faq">প্রশ্ন-উত্তর</a><a href="#pay">যোগাযোগ</a></div>
 <div><b>বিভাগ</b><div id="fcat"></div></div>
 <div class="cr">© 2026 <span id="cp">AS MART</span>. সব অধিকার সংরক্ষিত।</div></div></footer>
 <nav class="bn" aria-label="নিচের মেনু"><a href="#" data-a="home"><i>🏠</i>হোম</a><a href="#shop" data-a="shop"><i>🛍</i>শপ</a><a href="#shop" data-a="wish"><i>♡<u id="wc">০</u></i>পছন্দ</a><a href="#" data-a="cart"><i>🛒<u id="cn2">০</u></i>কার্ট</a><a href="#" data-a="wa" id="bwa"><i>💬</i>WhatsApp</a></nav>
 <button class="stt" id="stt" aria-label="কার্ট খুলুন">🛒 মোট<b id="stv">৳০</b></button>
 <div id="pol" role="dialog" aria-label="নীতি"><div class="pdb" style="display:block;max-width:560px"><button class="pdx" id="polx" aria-label="বন্ধ">✕</button><h2 style="margin-top:0">রিটার্ন ও রিফান্ড নীতি</h2><div id="polt" style="white-space:pre-line;color:#444"></div></div></div>
-<a class="wa" id="wa" href="#" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
+<a class="wa cl" id="cl" href="#" aria-label="কল">📞</a><a class="wa" id="wa" href="#" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
 <div id="pd" role="dialog" aria-label="পণ্যের বিবরণ"><div class="pdb"><button class="pdx" id="pdx" aria-label="বন্ধ">✕</button>
 <div><div class="gm" id="gm"><button class="gn l" id="gl" aria-label="আগের ছবি">‹</button><button class="gn r" id="gr2" aria-label="পরের ছবি">›</button></div><div class="gt" id="gt"></div></div>
 <div class="pdi"><small id="pc" style="color:var(--m)"></small><h2 id="pnm"></h2><div class="pr" id="pp"></div><p id="pdsc"></p><small id="pu" style="color:var(--m)"></small>
@@ -190,18 +214,26 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("pd").cla
 $("gl").onclick=function(){var n=imgsOf(cur).length;gi=(gi+n-1)%n;showG()};$("gr2").onclick=function(){var n=imgsOf(cur).length;gi=(gi+1)%n;showG()};
 $("qm").onclick=function(){if(gq>1)gq--;$("qn").textContent=bn(gq)};$("qp").onclick=function(){gq++;$("qn").textContent=bn(gq)};
 $("pa").onclick=function(){if(cur.out)return;cart[cur.id]=(cart[cur.id]||0)+gq;save();draw();$("pd").classList.remove("on")};
-function grid(){var g=$("gr");g.innerHTML="";$("st").textContent=view==="wish"?"আমার পছন্দের তালিকা":(cat||"সব পণ্য");
+function rows(){var R=$("rows");R.innerHTML="";if(view||cat||qs)return;[["best","🔥 সেরা বিক্রি","Best Seller"],["new","✨ নতুন পণ্য","New Arrivals"],["feat","⭐ ফিচার্ড পণ্য","Featured"]].forEach(function(x){var L=A.products.filter(function(p){return p[x[0]]});if(!L.length)return;
+ var h=document.createElement("div");h.className="sh";var d=document.createElement("div");var sm=document.createElement("small");sm.textContent=x[2];var h2=document.createElement("h2");h2.textContent=x[1];d.append(sm,h2);h.appendChild(d);var hs=document.createElement("div");hs.className="hs";L.forEach(function(p){mk(p,hs)});R.append(h,hs)})}
+function slider(){var B=(A.banners||[]).slice(0,5);if(!B.length)return;$("slw").hidden=false;var t=$("slt"),dt=$("dots");B.forEach(function(u,i){var im=document.createElement("img");im.src=u;im.alt="অফার "+bn(i+1);im.loading=i?"lazy":"eager";t.appendChild(im);var b=document.createElement("button");b.setAttribute("aria-label","ব্যানার "+bn(i+1));b.onclick=function(){t.scrollTo({left:i*t.clientWidth,behavior:"smooth"})};dt.appendChild(b)});
+ function up(){var i=Math.round(t.scrollLeft/t.clientWidth);Array.prototype.forEach.call(dt.children,function(b,k){b.className=k===i?"on":""})}t.onscroll=up;up();
+ function go(d){var n=B.length,i=(Math.round(t.scrollLeft/t.clientWidth)+d+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:"smooth"})}$("slp").onclick=function(){go(-1)};$("sln").onclick=function(){go(1)};
+ if(B.length>1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(function(){if(!document.hidden)go(1)},4500)}
+function brands(){var L=String(A.brands||"").split(",").map(function(x){return x.trim()}).filter(Boolean).slice(0,30);if(!L.length)return;$("brw").hidden=false;var c=$("brc");L.forEach(function(x){var s=document.createElement("span");s.textContent=x;c.appendChild(s)})}
+function grid(){rows();var g=$("gr");g.innerHTML="";$("st").textContent=view==="wish"?"আমার পছন্দের তালিকা":(cat||"সব পণ্য");
  var L=A.products.filter(function(p){return(view!=="wish"||wl[p.id])&&(!cat||p.c===cat)&&(!qs||(p.n+" "+p.c).toLowerCase().indexOf(qs)>=0)});if(so==="a")L.sort(function(x,y){return x.p-y.p});if(so==="d")L.sort(function(x,y){return y.p-x.p});if(so==="o")L.sort(function(x,y){return((y.o||y.p)-y.p)/(y.o||y.p)-((x.o||x.p)-x.p)/(x.o||x.p)});
  if(!L.length){g.innerHTML='<p class="empty">'+(view==="wish"?"পছন্দের তালিকা খালি। পণ্যের ♡ চাপুন।":"কোনো পণ্য পাওয়া যায়নি।")+'</p>';return}
- L.forEach(function(p){var d=document.createElement("div");d.className="card";var ph=document.createElement("div");ph.className="ph";
-  if(p.img){ph.style.backgroundImage="url('"+p.img.replace(/'/g,"%27")+"')"}else ph.textContent=p.icon||"🛍";
+ L.forEach(function(p){mk(p,g)})}
+function mk(p,g){var d=document.createElement("div");d.className="card";var ph=document.createElement("div");ph.className="ph";
+  var im0=(p.imgs&&p.imgs[0])||p.img;if(im0){ph.style.backgroundImage="url('"+im0.replace(/'/g,"%27")+"')"}else ph.textContent=p.icon||"🛍";
   d.appendChild(ph);var hb=document.createElement("button");hb.className="hb"+(wl[p.id]?" on":"");hb.textContent=wl[p.id]?"♥":"♡";hb.setAttribute("aria-label","পছন্দের তালিকা");hb.onclick=function(e){e.stopPropagation();if(wl[p.id])delete wl[p.id];else wl[p.id]=1;wsave();hb.className="hb"+(wl[p.id]?" on":"");hb.textContent=wl[p.id]?"♥":"♡";if(view==="wish")grid()};d.appendChild(hb);
   if(p.o>p.p){var o=document.createElement("span");o.className="off";o.textContent="-"+bn(Math.round((1-p.p/p.o)*100))+"%";d.appendChild(o)}
   if(p.sample){var t=document.createElement("span");t.className="tag";t.textContent="নমুনা";d.appendChild(t)}
   var c=document.createElement("div");c.className="cd";var n=document.createElement("b");n.textContent=p.n;var u=document.createElement("small");u.textContent=p.u;
   var pr=document.createElement("div");pr.className="pr";if(p.o>p.p){var s=document.createElement("s");s.textContent="৳"+bn(p.o);pr.appendChild(s)}pr.append("৳"+bn(p.p));
   var a=document.createElement("button");a.className="add";a.textContent=p.out?"স্টক শেষ":"🛒 কার্টে রাখুন";if(p.out)a.disabled=true;a.onclick=function(){cart[p.id]=(cart[p.id]||0)+1;save();draw()};
-  c.append(n,u,pr,a);d.appendChild(c);d.onclick=function(){openP(p)};a.onclick=function(e){e.stopPropagation();cart[p.id]=(cart[p.id]||0)+1;save();draw()};g.appendChild(d)})}
+  var ac=document.createElement("div");ac.className="acts";a.textContent=p.out?"স্টক শেষ":"🛒 কার্টে";var ob=document.createElement("button");ob.className="add ob";ob.textContent="⚡ অর্ডার";if(p.out)ob.disabled=true;ob.onclick=function(e){e.stopPropagation();cart[p.id]=(cart[p.id]||0)+1;save();draw();$("dr").classList.add("on")};ac.append(a,ob);c.append(n,u,pr,ac);d.appendChild(c);d.onclick=function(){openP(p)};a.onclick=function(e){e.stopPropagation();cart[p.id]=(cart[p.id]||0)+1;save();draw()};g.appendChild(d)}
 function byId(i){return A.products.filter(function(p){return String(p.id)===String(i)})[0]}
 function draw(){var k=Object.keys(cart).filter(function(i){return byId(i)&&cart[i]>0}),n=0,t=0,L=$("li");L.innerHTML="";
  if(!k.length)L.innerHTML='<p class="empty">কার্ট খালি।</p>';
@@ -219,10 +251,10 @@ $("go").onclick=function(){var k=Object.keys(cart).filter(function(i){return byI
  var t=0,m="*AS MART – নতুন অর্ডার*\n";k.forEach(function(i){var p=byId(i);t+=cart[i]*p.p;m+="• "+p.n+" ("+p.u+") × "+cart[i]+" = ৳"+cart[i]*p.p+"\n"});
  m+="মোট: ৳"+t+"\nনাম: "+nm+"\nমোবাইল: "+mb+"\nঠিকানা: "+ad;
  window.open("https://wa.me/"+A.wa+"?text="+encodeURIComponent(m),"_blank","noopener")};
-tiles();cats();grid();draw()}
+tiles();cats();grid();slider();brands();draw();$("trk").href=$("trk2").href="https://wa.me/"+A.wa+"?text="+encodeURIComponent("আমার অর্ডার ট্র্যাক করতে চাই। মোবাইল নম্বর/অর্ডারের তারিখ: ");$("cl").href="tel:+"+A.wa}
 (function(){var U="https://prpzuxywmndbgbzklkdz.supabase.co",K="sb_publishable_qkDMD8IJAXPePPVNjTLibg_AsE04g0P",done=false;
 function go(){if(done)return;done=true;asmMain()}
-function merge(d){var A=window.ASM;if(!d)return;var st=d.settings||{};["name","tag","phone","bkash","nagad","address","hours","logo","banner","fb","yt","ig","tt","policy"].forEach(function(k){if(st[k])A[k]=st[k]});if(A.phone)A.wa=String(A.phone).replace(/\D/g,"").replace(/^0/,"880");if(Array.isArray(d.cats)&&d.cats.length)A.cats=d.cats;if(Array.isArray(d.products))A.products=d.products}
+function merge(d){var A=window.ASM;if(!d)return;var st=d.settings||{};["name","tag","phone","bkash","nagad","address","hours","logo","banner","fb","yt","ig","tt","policy","brands"].forEach(function(k){if(st[k])A[k]=st[k]});if(Array.isArray(st.banners))A.banners=st.banners;if(A.phone)A.wa=String(A.phone).replace(/\D/g,"").replace(/^0/,"880");if(Array.isArray(d.cats)&&d.cats.length)A.cats=d.cats;if(Array.isArray(d.products))A.products=d.products}
 var t=setTimeout(go,2500);
 try{fetch(U+"/rest/v1/asmart_site?key=eq.main&select=data",{headers:{apikey:K}}).then(function(r){return r.ok?r.json():[]}).then(function(j){if(j&&j[0])merge(j[0].data)}).catch(function(){}).then(function(){clearTimeout(t);go()})}catch(e){go()}})();
 </script></body></html>

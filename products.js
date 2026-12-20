@@ -7,13 +7,13 @@ window.ASM={
  banner:"images/hero-logo.jpg",logo:"images/logo.jpg", // হিরোর ডানের ছবি (যেমন "images/banner.png")
  cats:[["ইলেকট্রনিক্স","🎧"],["পোশাক","👕"]],
  products:[
-  {id:1,n:"TWS Wireless Earbuds",c:"ইলেকট্রনিক্স",p:1199,o:2000,u:"১ পিস",icon:"🎧",img:"",imgs:[],d:"নমুনা বিবরণ: এখানে পণ্যের মান, রং ও সাইজ লিখুন।",sample:true},
-  {id:2,n:"Smart Watch",c:"ইলেকট্রনিক্স",p:2299,o:3500,u:"১ পিস",icon:"⌚",img:"",sample:true},
-  {id:3,n:"Power Bank 10000mAh",c:"ইলেকট্রনিক্স",p:1250,o:1600,u:"১ পিস",icon:"🔋",img:"",sample:true},
-  {id:4,n:"Bluetooth Speaker",c:"ইলেকট্রনিক্স",p:999,o:1400,u:"১ পিস",icon:"🔊",img:"",sample:true},
-  {id:5,n:"Men's Casual Shirt",c:"পোশাক",p:899,o:1200,u:"১ পিস",icon:"👔",img:"",sample:true},
-  {id:6,n:"Cotton T-Shirt",c:"পোশাক",p:450,o:600,u:"১ পিস",icon:"👕",img:"",sample:true},
-  {id:7,n:"Panjabi",c:"পোশাক",p:1350,o:1800,u:"১ পিস",icon:"🥼",img:"",sample:true},
-  {id:8,n:"Sports Shoes",c:"পোশাক",p:1999,o:2500,u:"১ জোড়া",icon:"👟",img:"",sample:true}
+  {id:1,best:true,n:"TWS Wireless Earbuds",c:"ইলেকট্রনিক্স",p:1199,o:2000,u:"১ পিস",icon:"🎧",img:"",imgs:[],d:"নমুনা বিবরণ: এখানে পণ্যের মান, রং ও সাইজ লিখুন।",sample:true},
+  {id:2,best:true,n:"Smart Watch",c:"ইলেকট্রনিক্স",p:2299,o:3500,u:"১ পিস",icon:"⌚",img:"",sample:true},
+  {id:3,new:true,n:"Power Bank 10000mAh",c:"ইলেকট্রনিক্স",p:1250,o:1600,u:"১ পিস",icon:"🔋",img:"",sample:true},
+  {id:4,new:true,n:"Bluetooth Speaker",c:"ইলেকট্রনিক্স",p:999,o:1400,u:"১ পিস",icon:"🔊",img:"",sample:true},
+  {id:5,feat:true,n:"Men's Casual Shirt",c:"পোশাক",p:899,o:1200,u:"১ পিস",icon:"👔",img:"",sample:true},
+  {id:6,feat:true,n:"Cotton T-Shirt",c:"পোশাক",p:450,o:600,u:"১ পিস",icon:"👕",img:"",sample:true},
+  {id:7,new:true,n:"Panjabi",c:"পোশাক",p:1350,o:1800,u:"১ পিস",icon:"🥼",img:"",sample:true},
+  {id:8,best:true,n:"Sports Shoes",c:"পোশাক",p:1999,o:2500,u:"১ জোড়া",icon:"👟",img:"",sample:true}
  ]
 };
