@@ -175,6 +175,7 @@ footer .w{grid-template-columns:1.4fr 1fr 1fr!important}
 <div id="ac" role="dialog" aria-label="অ্যাকাউন্ট"><div class="pdb" style="display:block;max-width:480px"><button class="pdx" id="acx" aria-label="বন্ধ">✕</button><div id="acb2"></div></div></div>
 <div id="dr"><div id="pn" role="dialog" aria-label="কার্ট"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">আপনার কার্ট</h3><button class="cp" id="x">বন্ধ</button></div><div id="li"></div><div class="tot"><span>মোট</span><span id="tt">৳০</span></div>
 <input id="nm" placeholder="আপনার নাম" autocomplete="name"><input id="mb" placeholder="মোবাইল নম্বর" inputmode="tel" autocomplete="tel"><textarea id="ad" rows="2" placeholder="ডেলিভারির ঠিকানা"></textarea>
+<small id="lgn2" style="color:var(--m)">অর্ডার করতে লগইন লাগবে। লগইন না থাকলে বোতাম চাপলে লগইন পাতা আসবে।</small>
 <button class="btn" id="go" style="border:0;cursor:pointer;font:700 16px 'Hind Siliguri',sans-serif">WhatsApp-এ অর্ডার পাঠান</button><small id="er" style="color:#b42318"></small></div></div>
 <script src="products.js"></script>
 <script>
@@ -204,7 +205,7 @@ $("stt").onclick=function(){$("dr").classList.add("on")};
 
 var SBU="https://prpzuxywmndbgbzklkdz.supabase.co",SBK="sb_publishable_qkDMD8IJAXPePPVNjTLibg_AsE04g0P",CU=null;try{CU=JSON.parse(localStorage.getItem("asm_cu")||"null")}catch(e){}
 function cus(){try{if(CU)localStorage.setItem("asm_cu",JSON.stringify(CU));else localStorage.removeItem("asm_cu")}catch(e){}acl()}
-function acl(){var f=CU?((CU.n||"").split(" ")[0]||"অ্যাকাউন্ট"):"লগইন";$("accl").textContent=f;$("accd").textContent=f}
+function acl(){var z=$("lgn2");if(z)z.style.display=CU?"none":"block";var f=CU?((CU.n||"").split(" ")[0]||"অ্যাকাউন্ট"):"লগইন";$("accl").textContent=f;$("accd").textContent=f}
 function ph10(v){v=String(v||"").replace(/\D/g,"").replace(/^880/,"0");return /^01\d{9}$/.test(v)?v:""}
 function sbf(path,o,t){o=o||{};var h={apikey:SBK,"Content-Type":"application/json"};if(t)h.Authorization="Bearer "+t;if(o.prefer)h.Prefer=o.prefer;return fetch(SBU+path,{method:o.method||"GET",headers:h,body:o.body?JSON.stringify(o.body):undefined}).then(function(r){if(r.ok)return r.status===204?null:r.text().then(function(x){return x?JSON.parse(x):null});return r.text().then(function(x){var m="";try{var j=JSON.parse(x);m=j.msg||j.message||j.error_description||""}catch(e){}var e=new Error(m||("কোড "+r.status));e.status=r.status;throw e})})}
 function sess(j){var m=(j.user||{}).user_metadata||{};CU={t:j.access_token,r:j.refresh_token,x:Date.now()+((j.expires_in||3600)-60)*1000,n:m.name||"",p:m.phone||"",a:m.address||""};cus()}
@@ -213,21 +214,23 @@ function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)
 function fld(box,lbl,id,ph,type,val,ta){box.appendChild(E("label","",lbl)).setAttribute("for",id);var i=ta?document.createElement("textarea"):document.createElement("input");if(ta)i.rows=2;else if(type)i.type=type;i.id=id;i.placeholder=ph||"";i.value=val||"";if(id.indexOf("pw")>=0)i.autocomplete=id==="apw2"?"new-password":"current-password";box.appendChild(i);return i}
 function note(box,t,c){var o=box.querySelector(".nt");if(o)o.remove();if(!t)return;var d=E("div",c||"er",t);d.className=(c||"er")+" nt";box.appendChild(d)}
 var ST={"new":"নতুন","confirmed":"কনফার্মড","delivered":"ডেলিভারি হয়েছে","cancelled":"বাতিল"};
+var pend=false;function needLogin(){pend=true;$("dr").classList.remove("on");acm("login");var b=$("acb2");var d=E("div","er nt","অর্ডার করতে আগে লগইন বা রেজিস্ট্রেশন করুন।");b.insertBefore(d,b.children[1])}
+function afterAuth(){acm("me");if(pend){pend=false;$("ac").classList.remove("on");$("dr").classList.add("on")}}
 function acm(v){var b=$("acb2");b.innerHTML="";$("ac").classList.add("on");
  if(CU&&v!=="reg"&&v!=="login")v="me";if(!CU&&v==="me")v="login";
  if(v==="login"){b.appendChild(E("h2","","কাস্টমার লগইন"));var p=fld(b,"মোবাইল নম্বর *","apl","০১XXXXXXXXX","tel");p.inputMode="tel";var w=fld(b,"পাসওয়ার্ড *","apw","পাসওয়ার্ড","password");
-  var g=E("button","btn","লগইন");g.onclick=function(){var n=ph10(p.value);if(!n||!w.value){note(b,"সঠিক মোবাইল নম্বর ও পাসওয়ার্ড দিন।");return}g.disabled=true;sbf("/auth/v1/token?grant_type=password",{method:"POST",body:{email:n+"@customer.asmart.bd",password:w.value}}).then(function(j){sess(j);acm("me")}).catch(function(e){g.disabled=false;note(b,e.status===400||e.status===401?"মোবাইল নম্বর বা পাসওয়ার্ড ভুল।":e.message)})};b.appendChild(g);
+  var g=E("button","btn","লগইন");g.onclick=function(){var n=ph10(p.value);if(!n||!w.value){note(b,"সঠিক মোবাইল নম্বর ও পাসওয়ার্ড দিন।");return}g.disabled=true;sbf("/auth/v1/token?grant_type=password",{method:"POST",body:{email:n+"@customer.asmart.bd",password:w.value}}).then(function(j){sess(j);afterAuth()}).catch(function(e){g.disabled=false;note(b,e.status===400||e.status===401?"মোবাইল নম্বর বা পাসওয়ার্ড ভুল।":e.message)})};b.appendChild(g);
   var l1=E("button","lk","অ্যাকাউন্ট নেই? রেজিস্ট্রেশন করুন");l1.onclick=function(){acm("reg")};var l2=E("a","lk","পাসওয়ার্ড ভুলে গেছেন?");l2.href="https://wa.me/"+A.wa+"?text="+encodeURIComponent("আমি আমার অ্যাকাউন্টের পাসওয়ার্ড ভুলে গেছি। মোবাইল নম্বর: ");l2.target="_blank";l2.rel="noopener";l2.style.cssText="display:block;margin-top:2px";var d=E("div");d.append(l1,l2);b.appendChild(d)}
  else if(v==="reg"){b.appendChild(E("h2","","নতুন অ্যাকাউন্ট"));var n1=fld(b,"আপনার নাম *","anm","পুরো নাম","text");n1.autocomplete="name";var p2=fld(b,"মোবাইল নম্বর *","apl2","০১XXXXXXXXX","tel");p2.inputMode="tel";var w2=fld(b,"পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)","apw2","পাসওয়ার্ড","password");var a2=fld(b,"ঠিকানা (ঐচ্ছিক)","aad","ডেলিভারির ঠিকানা","text","",true);
   var g2=E("button","btn","রেজিস্ট্রেশন করুন");g2.onclick=function(){var n=ph10(p2.value);if(!n1.value.trim()||!n||w2.value.length<6){note(b,"নাম, সঠিক মোবাইল নম্বর ও ৬ অক্ষরের পাসওয়ার্ড দিন।");return}g2.disabled=true;
-   sbf("/auth/v1/signup",{method:"POST",body:{email:n+"@customer.asmart.bd",password:w2.value,data:{name:n1.value.trim(),phone:n,address:a2.value.trim()}}}).then(function(j){if(j&&j.access_token){sess(j);acm("me")}else{g2.disabled=false;note(b,"অ্যাকাউন্ট চালু হয়নি। আপনি আগে রেজিস্ট্রেশন করে থাকলে লগইন করুন।")}}).catch(function(e){g2.disabled=false;note(b,/already|registered/i.test(e.message)?"এই নম্বরে অ্যাকাউন্ট আছে। লগইন করুন।":e.message)})};b.appendChild(g2);
+   sbf("/auth/v1/signup",{method:"POST",body:{email:n+"@customer.asmart.bd",password:w2.value,data:{name:n1.value.trim(),phone:n,address:a2.value.trim()}}}).then(function(j){if(j&&j.access_token){sess(j);afterAuth()}else{g2.disabled=false;note(b,"অ্যাকাউন্ট চালু হয়নি। আপনি আগে রেজিস্ট্রেশন করে থাকলে লগইন করুন।")}}).catch(function(e){g2.disabled=false;note(b,/already|registered/i.test(e.message)?"এই নম্বরে অ্যাকাউন্ট আছে। লগইন করুন।":e.message)})};b.appendChild(g2);
   var l3=E("button","lk","আগে থেকে অ্যাকাউন্ট আছে? লগইন");l3.onclick=function(){acm("login")};b.appendChild(l3)}
  else{b.appendChild(E("h2","","স্বাগতম, "+(CU.n||"কাস্টমার")));b.appendChild(E("small","","মোবাইল: "+bn(CU.p)));
   var n3=fld(b,"নাম","mnm","","text",CU.n);var a3=fld(b,"ঠিকানা","mad","","text",CU.a,true);var sv=E("button","btn","তথ্য সেভ করুন");sv.onclick=function(){tok().then(function(t){return sbf("/auth/v1/user",{method:"PUT",body:{data:{name:n3.value.trim(),phone:CU.p,address:a3.value.trim()}}},t)}).then(function(){CU.n=n3.value.trim();CU.a=a3.value.trim();cus();note(b,"✅ সেভ হয়েছে।","ok")}).catch(function(e){note(b,e.message)})};b.appendChild(sv);
   b.appendChild(E("h3","","আমার অর্ডার"));var ol=E("div");ol.appendChild(E("small","","লোড হচ্ছে…"));b.appendChild(ol);
   tok().then(function(t){return sbf("/rest/v1/asmart_orders?select=id,items,total,status,created_at&order=created_at.desc&limit=20",{},t)}).then(function(R){ol.innerHTML="";if(!R||!R.length){ol.appendChild(E("small","","এখনো কোনো অর্ডার নেই।"));return}R.forEach(function(o){var d=E("div","od");var dt=new Date(o.created_at);d.appendChild(E("b","","#"+bn(o.id)+" · "+bn(dt.getDate()+"/"+(dt.getMonth()+1)+"/"+dt.getFullYear())));d.appendChild(E("span","",(o.items||[]).map(function(i){return i.n+" ×"+bn(i.q)}).join(", ")));d.appendChild(E("b","","৳"+bn(o.total)));d.appendChild(E("span","stt2",ST[o.status]||o.status));ol.appendChild(d)})}).catch(function(){ol.innerHTML="";ol.appendChild(E("small","","অর্ডারের তালিকা এখন দেখানো যাচ্ছে না।"))});
   var lo=E("button","lk","লগআউট");lo.onclick=function(){CU=null;cus();acm("login")};b.appendChild(lo)}}
-$("acx").onclick=function(){$("ac").classList.remove("on")};$("ac").onclick=function(e){if(e.target.id==="ac")$("ac").classList.remove("on")};
+$("acx").onclick=function(){pend=false;$("ac").classList.remove("on")};$("ac").onclick=function(e){if(e.target.id==="ac"){pend=false;$("ac").classList.remove("on")}};
 $("acb").onclick=function(){acm(CU?"me":"login")};$("whb").onclick=function(){view="wish";cat="";cats();grid();$("shop").scrollIntoView({behavior:"smooth"})};
 $("hn").textContent=bn(A.phone);$("hc").href="tel:+"+A.wa;$("hw").href="https://wa.me/"+A.wa;acl();
 var so="";
@@ -273,7 +276,7 @@ function mk(p,g){var d=document.createElement("div");d.className="card";var ph=d
   var c=document.createElement("div");c.className="cd";var n=document.createElement("b");n.textContent=p.n;var u=document.createElement("small");u.textContent=p.u;
   var pr=document.createElement("div");pr.className="pr";if(p.o>p.p){var s=document.createElement("s");s.textContent="৳"+bn(p.o);pr.appendChild(s)}pr.append("৳"+bn(p.p));
   var a=document.createElement("button");a.className="add";a.textContent=p.out?"স্টক শেষ":"🛒 কার্টে রাখুন";if(p.out)a.disabled=true;a.onclick=function(){cart[p.id]=(cart[p.id]||0)+1;save();draw()};
-  var ac=document.createElement("div");ac.className="acts";a.textContent=p.out?"স্টক শেষ":"🛒 কার্টে";var ob=document.createElement("button");ob.className="add ob";ob.textContent="⚡ অর্ডার";if(p.out)ob.disabled=true;ob.onclick=function(e){e.stopPropagation();cart[p.id]=(cart[p.id]||0)+1;save();draw();$("dr").classList.add("on")};ac.append(a,ob);c.append(n,u,pr,ac);d.appendChild(c);d.onclick=function(){openP(p)};a.onclick=function(e){e.stopPropagation();cart[p.id]=(cart[p.id]||0)+1;save();draw()};g.appendChild(d)}
+  var ac=document.createElement("div");ac.className="acts";a.textContent=p.out?"স্টক শেষ":"🛒 কার্টে";var ob=document.createElement("button");ob.className="add ob";ob.textContent="⚡ অর্ডার";if(p.out)ob.disabled=true;ob.onclick=function(e){e.stopPropagation();cart[p.id]=(cart[p.id]||0)+1;save();draw();if(!CU){needLogin();return}$("dr").classList.add("on")};ac.append(a,ob);c.append(n,u,pr,ac);d.appendChild(c);d.onclick=function(){openP(p)};a.onclick=function(e){e.stopPropagation();cart[p.id]=(cart[p.id]||0)+1;save();draw()};g.appendChild(d)}
 function byId(i){return A.products.filter(function(p){return String(p.id)===String(i)})[0]}
 function draw(){var k=Object.keys(cart).filter(function(i){return byId(i)&&cart[i]>0}),n=0,t=0,L=$("li");L.innerHTML="";
  if(!k.length)L.innerHTML='<p class="empty">কার্ট খালি।</p>';
@@ -286,7 +289,7 @@ function draw(){var k=Object.keys(cart).filter(function(i){return byId(i)&&cart[
 $("cb").onclick=function(){$("dr").classList.add("on")};$("x").onclick=function(){$("dr").classList.remove("on")};
 $("dr").onclick=function(e){if(e.target.id==="dr")$("dr").classList.remove("on")};
 $("go").onclick=function(){var k=Object.keys(cart).filter(function(i){return byId(i)&&cart[i]>0}),nm=$("nm").value.trim(),mb=$("mb").value.trim(),ad=$("ad").value.trim();
- if(!k.length){$("er").textContent="আগে কার্টে পণ্য রাখুন।";return}
+ if(!k.length){$("er").textContent="আগে কার্টে পণ্য রাখুন।";return}if(!CU){needLogin();return}
  if(!nm||!mb||!ad){$("er").textContent="নাম, মোবাইল ও ঠিকানা দিন।";return}$("er").textContent="";
  var t=0,m="*AS MART BD – নতুন অর্ডার*\n";k.forEach(function(i){var p=byId(i);t+=cart[i]*p.p;m+="• "+p.n+" ("+p.u+") × "+cart[i]+" = ৳"+cart[i]*p.p+"\n"});
  m+="মোট: ৳"+t+"\nনাম: "+nm+"\nমোবাইল: "+mb+"\nঠিকানা: "+ad;
