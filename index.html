@@ -156,6 +156,9 @@ footer .w{grid-template-columns:1.4fr 1fr 1fr!important}
 .bn a{min-width:0;font-size:10.5px!important;line-height:1.25;white-space:nowrap;overflow:visible;padding:2px 0}
 .bn a span,.bn a b{white-space:nowrap}
 .bn svg{flex:none}
+.lgo{display:flex;align-items:center;height:76px;margin-bottom:6px}.lgo img{height:auto;max-height:72px;max-width:180px;width:auto;object-fit:contain}
+.mh .lgb,header .lgb{color:#0b2a66!important;background:#eaf2ff!important;border:1px solid #bcd3f5!important;font-weight:700!important;opacity:1!important}
+@media(max-width:820px){header .bgr,header .mh .cb:not(.lgb){color:#0b2a66!important}header .bgr span,header .bgr i{background:#0b2a66!important}#asmChatFab{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;right:12px!important}}
 /* polish v2 */
 .lgb{font-weight:700;font-size:13px;padding:0 12px;white-space:nowrap}
 
@@ -438,8 +441,8 @@ header{box-shadow:0 8px 24px -18px rgba(10,42,102,.6)}.sr{box-shadow:0 4px 14px 
 <details><summary>অর্ডারের অবস্থা কীভাবে জানব?</summary><p>ওপরের "অর্ডার ট্র্যাক" চাপলে WhatsApp খুলবে, সেখানে মোবাইল নম্বর লিখে পাঠান।</p></details></div>
 <div class="wy"><div><h2>অর্ডার করবেন কীভাবে?</h2><p>পণ্য কার্টে রাখুন, নাম-ঠিকানা দিন। অর্ডার সরাসরি আমাদের WhatsApp-এ চলে আসবে, আমরা কনফার্ম করব।</p></div><a class="btn" id="wl" href="#">WhatsApp-এ কথা বলুন</a></div>
 <div class="sh" id="pay"><div><small>Payment & Contact</small><h2>পেমেন্ট ও যোগাযোগ</h2></div></div><div class="info">
-<div class="box"><span class="pb bk" aria-label="bKash"><svg class="mfs-logo" viewBox="0 0 220 64" role="img" aria-label="bKash logo"><path class="brand-symbol" d="M18 15h18l-8 15 17-4-24 25 6-17-16 3z"/><text x="59" y="44" font-family="Arial,sans-serif" font-size="38" font-weight="700">bKash</text></svg></span><h3>Send Money</h3><div class="num" id="bk"></div><button class="cp" data-c="bk">কপি</button></div>
-<div class="box"><span class="pb ng" aria-label="Nagad"><svg class="mfs-logo" viewBox="0 0 220 64" role="img" aria-label="Nagad logo"><path class="brand-symbol" d="M14 43 28 13l10 18 12-12-9 31-10-13-17 6z"/><text x="59" y="44" font-family="Arial,sans-serif" font-size="38" font-weight="700">Nagad</text></svg></span><h3>Send Money</h3><div class="num" id="ng"></div><button class="cp" data-c="ng">কপি</button></div>
+<div class="box"><span class="lgo"><img src="images/bkash.png" alt="bKash" height="46" loading="lazy"></span><h3>Send Money</h3><div class="num" id="bk"></div><button class="cp" data-c="bk">কপি</button></div>
+<div class="box"><span class="lgo"><img src="images/nagad.png" alt="Nagad" height="72" loading="lazy"></span><h3>Send Money</h3><div class="num" id="ng"></div><button class="cp" data-c="ng">কপি</button></div>
 <div class="box"><span class="pb wa2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>&nbsp;Call / WhatsApp</span><h3>অর্ডার ও সাপোর্ট</h3><div class="num" id="ph"></div><button class="cp" data-c="ph">কপি</button><p style="margin:8px 0 0;color:var(--m);font-size:14px" id="hr"></p></div></div>
 <p class="empty">টাকা পাঠানোর পর ট্রানজেকশন আইডি WhatsApp-এ জানান।</p></div>
 <section class="hot"><div class="w"><div><small>Hotline</small><b id="hn"></b></div><a class="btn" id="hc" href="#">📞 কল করুন</a><a class="btn o2" id="hw" href="#" target="_blank" rel="noopener">💬 WhatsApp</a></div></section>
