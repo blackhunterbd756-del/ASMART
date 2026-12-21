@@ -4,6 +4,7 @@ window.ASM={
  name:"AS MART BD",tag:"স্মার্ট কেনাকাটা, সুখী জীবনের শুরু এখানেই!",
  phone:"01869463040",wa:"8801869463040",bkash:"01869463040",nagad:"01869463040",
  hours:"প্রতিদিন সকাল ৯টা – রাত ১০টা",address:"চট্টগ্রাম",
+ banners:["images/bn-fashion.jpg","images/bn-gadget.jpg","images/bn-winter.jpg","images/bn-elec.jpg"],
  banner:"images/hero-logo.jpg",logo:"images/logo.jpg", // হিরোর ডানের ছবি (যেমন "images/banner.png")
  cats:[["হেডফোন","🎧"],["স্মার্ট ঘড়ি","⌚"],["গ্যাজেট","🔌"],["ফোন এক্সেসরিজ","📱"],["পুরুষের পোশাক","👔"],["মেয়েদের পোশাক","👗"],["জুতা","👟"],["ব্যাগ","🎒"]],
  products:[
