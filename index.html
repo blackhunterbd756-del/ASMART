@@ -703,6 +703,38 @@ footer b{color:#fff}footer a{color:#d5e4ff}footer .lgt{color:#7bc8ff}
 }
 @media(max-width:390px){#big{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#big .bt i{width:43px;height:43px;font-size:26px}#big .bt h3{font-size:10px}}
 
+
+/* Final mobile category + image clarity corrections */
+#big.big{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:14px 0 26px!important}
+#big.big .bt{min-width:0!important;min-height:112px!important;height:auto!important;padding:10px 4px!important;border-radius:17px!important;text-align:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;background:linear-gradient(150deg,#fff 0%,#eaf4ff 100%)!important;border:1px solid #d6e6fb!important;color:#10234b!important;box-shadow:0 6px 16px rgba(20,65,130,.12)!important;overflow:hidden!important}
+#big.big .bt i{position:static!important;inset:auto!important;display:grid!important;place-items:center!important;width:52px!important;height:52px!important;min-width:52px!important;border-radius:17px!important;font-size:30px!important;line-height:1!important;opacity:1!important;margin:0!important;background:linear-gradient(145deg,#fff,#cfe5ff)!important;border:1px solid #d4e6fb!important;box-shadow:0 5px 12px rgba(35,105,190,.15),inset 0 2px 4px #fff!important}
+#big.big .bt h3{position:static!important;margin:0!important;font:800 11px/1.25 "Hind Siliguri",sans-serif!important;color:#14284b!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#big.big .bt.on{outline:2px solid #1683f8!important;outline-offset:1px!important;background:linear-gradient(150deg,#fff,#e2f0ff)!important}
+.pt2.pt2-premium{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:16px 0 20px!important}
+.pt2-premium .pt2-card{min-height:128px!important;padding:14px 12px!important;gap:8px!important;background:linear-gradient(145deg,#fff 0%,#e8f3ff 100%)!important;border:1px solid #cfe2fa!important;box-shadow:0 8px 20px rgba(25,75,140,.13)!important}
+.pt2-premium .pt2-card.clothing{background:linear-gradient(145deg,#fff 0%,#f9eaff 100%)!important;border-color:#ebd2f7!important}
+.pt2-premium .pt2-photo{opacity:.22!important;filter:saturate(1.2) contrast(1.08)!important;z-index:0!important}
+.pt2-premium .pt2-card:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.72),rgba(255,255,255,.34));z-index:1;pointer-events:none}
+.pt2-premium .pt2-icon{width:60px!important;height:60px!important;border-radius:19px!important;font-size:35px!important;z-index:2!important}
+.pt2-premium .pt2-copy{z-index:2!important}
+.pt2-premium .pt2-copy b{font-size:15px!important;color:#10234b!important}
+.pt2-premium .pt2-copy small{font-size:10px!important;color:#526783!important}
+.pt2-premium .pt2-arrow{z-index:3!important}
+.card .ph{background-color:#fff!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;aspect-ratio:1/1!important;border:1px solid #edf2fa!important}
+.card{min-width:0!important}
+@media(max-width:420px){
+ #big.big{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+ #big.big .bt{min-height:100px!important;padding:7px 2px!important;border-radius:14px!important}
+ #big.big .bt i{width:43px!important;height:43px!important;min-width:43px!important;border-radius:14px!important;font-size:25px!important}
+ #big.big .bt h3{font-size:10px!important;line-height:1.2!important}
+ .pt2.pt2-premium{gap:8px!important}
+ .pt2-premium .pt2-card{min-height:116px!important;padding:10px 7px!important}
+ .pt2-premium .pt2-icon{width:50px!important;height:50px!important;font-size:29px!important}
+ .pt2-premium .pt2-copy b{font-size:13px!important}
+ .card{padding:7px!important}
+ .card .ph{border-radius:12px!important}
+}
+
 </style>
 <button id="asmChatFab" type="button">💬 চ্যাট করুন</button>
 <section id="asmChatBox" aria-label="কাস্টমার চ্যাট">
