@@ -599,6 +599,110 @@ try{fetch(U+"/rest/v1/asmart_site?key=eq.main&select=data",{headers:{apikey:K}})
 #asmChatForm button,#asmChatStart button{background:#2f8cff;color:#fff;border:0;border-radius:10px;padding:10px 13px;font:inherit}
 #asmChatStart{padding:14px}#asmChatStart input{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:10px;margin:10px 0;font:inherit}
 #asmChatHint{font-size:12px;color:#667085;padding:0 12px 8px}
+
+/* AS MART BD visual refresh — bright blue premium storefront */
+:root{--k:#082b72;--k2:#123d91;--k3:#174ca8;--y:#0878f9;--y2:#42b9ff;--bg:#f3f7ff;--c:#fff;--t:#101a31;--m:#64748b;--l:#dce7f7;--sh:0 10px 28px rgba(23,66,130,.12)}
+body{background:linear-gradient(180deg,#f8fbff 0%,#edf4ff 48%,#f8fbff 100%);color:#101a31}
+.w{max-width:1320px}
+.top{background:#080e1c;color:#e7efff}
+.top b{color:#65c7ff}
+header{background:rgba(255,255,255,.97);border-bottom:1px solid #dce8fa;box-shadow:0 6px 22px rgba(20,54,100,.08)}
+.mh{gap:12px;padding-block:10px}
+.lg{color:#10234b}.lg b{font-size:clamp(19px,2vw,27px);font-weight:900;letter-spacing:-.5px}.lg small{color:#61718e}
+.lg i{background:linear-gradient(145deg,#0b2c71,#0878f9);color:#fff}
+.sr{border:2px solid #d7e4f8;background:#f9fbff;box-shadow:inset 0 1px 2px #1c4a8210}
+.sr input{padding:13px 18px}
+.cb{background:linear-gradient(135deg,#0b2e78,#075de0);box-shadow:0 5px 14px #075de033}
+.cb:hover{background:#064dbb}
+.cb.ic{background:#fff;color:#0d2d70;border:1px solid #dce8f8}
+.cb.ic span{background:#0878f9;color:#fff}
+nav{background:#fff}
+nav .w{gap:8px;padding-block:7px 10px}
+nav a{font-weight:700;padding:10px 17px}
+nav a.h{background:linear-gradient(120deg,#0878f9,#0756d8);color:#fff;box-shadow:0 5px 14px #0878f933}
+.hero{background:linear-gradient(120deg,#061c4a,#0759cf 55%,#071d4d);border-radius:0;color:#fff}
+.hero .w{padding-block:34px 38px;gap:18px}
+.hero h1{font-size:clamp(30px,5vw,58px)}
+.hero p{color:#e1edff}
+.eb{color:#d9edff;border-color:#ffffff55}
+.btn{background:linear-gradient(120deg,#0878f9,#0755d8);box-shadow:0 7px 18px #0878f944}
+.btn.o{border-color:#ffffff88;color:#fff}
+.vis .o1,.vis .o2,.vis .o3{background:linear-gradient(145deg,#123d91,#071b45);border-color:#64baff55}
+.sl{border-radius:24px;box-shadow:0 12px 30px rgba(12,49,111,.18);background:#071b45}
+.slt img{aspect-ratio:16/5.2;object-fit:cover}
+.sld{min-height:280px;background:linear-gradient(115deg,#061a49,#075de0 62%,#06265e)}
+.sn{background:#071a3f;border:1px solid #ffffff66}
+.dots button.on{background:#fff}
+.pt2.pt2-premium{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pt2-premium .pt2-card{min-height:145px;border-radius:20px}
+.tk{border-radius:14px;border-color:#dce8f8;box-shadow:0 5px 15px #1b4b8b10}
+.tkb{background:#075de0}
+.tr{background:#fff;border:1px solid #e1eafa;border-radius:18px;margin:12px auto;max-width:1320px;box-shadow:0 6px 20px #123d9110}
+.tr .w{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-block:12px}
+.tr .ti{padding:8px 10px}
+.tr .ico{background:linear-gradient(145deg,#e6f3ff,#cce5ff);color:#0878f9;box-shadow:none;border-radius:15px}
+.sh{margin:34px 0 16px}
+.sh h2{color:#10234b;font-weight:900}
+.sh small{color:#0878f9}
+#big{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+#big .bt{min-height:132px;border:1px solid #dce8f8;border-radius:20px;background:linear-gradient(145deg,#fff,#edf5ff);color:#10234b;box-shadow:0 8px 20px #174a8c12;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;gap:8px}
+#big .bt i{position:static;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#fff,#cfe6ff);box-shadow:inset 0 2px 5px #fff,0 7px 16px #2f8cff25}
+#big .bt h3{font:800 14px "Noto Sans Bengali",sans-serif;color:#10234b;margin:0}
+#big .bt.on{outline:2px solid #0878f9;outline-offset:1px}
+.card{border:1px solid #dce7f7;border-radius:20px;box-shadow:0 7px 20px #153f8010;background:#fff}
+.card:hover{border-color:#8dbdff;box-shadow:0 12px 28px #153f8020}
+.ph{background:linear-gradient(145deg,#f8fbff,#eaf3ff);border-radius:15px}
+.add{background:linear-gradient(120deg,#0878f9,#0755d8);border-radius:12px}
+.add.ob{background:#0b2d70}
+.wy{background:linear-gradient(120deg,#071d4b,#075de0)!important;border-radius:24px}
+.box,.why div,.faq details{border-color:#dce7f7;box-shadow:0 6px 18px #173f8010}
+.pb.bk{background:linear-gradient(135deg,#e2136e,#a30b4f)}.pb.ng{background:linear-gradient(135deg,#f58220,#c4590a)}
+footer{background:linear-gradient(135deg,#061638,#0b2e70);color:#d5e4ff}
+footer b{color:#fff}footer a{color:#d5e4ff}footer .lgt{color:#7bc8ff}
+.wa{box-shadow:0 9px 22px #25d36655}
+.stt{background:linear-gradient(145deg,#0878f9,#0755d8)}
+#pn{border-left:1px solid #dce7f7}
+@media(max-width:820px){
+ .w{padding-left:12px;padding-right:12px}
+ .top .w{padding-block:6px}
+ .mh{gap:8px;padding-block:9px}
+ .lgm img,.lg i{width:42px;height:42px}
+ .mh .sr{order:4;flex-basis:100%;margin-top:2px}
+ .mh .cb{order:3}
+ nav .w{padding:5px 10px 9px}
+ nav a{font-size:14px;padding:8px 13px}
+ #slw{padding-left:10px;padding-right:10px;margin-top:10px!important}
+ .sl{border-radius:18px}
+ .slt img{aspect-ratio:16/8;object-fit:cover}
+ .sld{min-height:210px;padding:20px}
+ .hero .w{padding-block:26px}
+ .hero .stats{gap:12px;margin-top:18px}
+ .tr{margin:9px 10px;border-radius:16px}
+ .tr .w{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding-block:8px}
+ .tr .ti{gap:8px;padding:7px 4px}
+ .tr .ico{width:40px;height:40px}
+ .tr .ti b{font-size:13px}
+ .tr .ti span:last-child{font-size:11px}
+ .sh{margin:25px 0 12px}
+ #big{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #big .bt{min-height:96px;border-radius:16px;padding:7px 3px;gap:5px}
+ #big .bt i{width:48px;height:48px;border-radius:15px;font-size:29px}
+ #big .bt h3{font-size:11px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:8px;border-radius:16px}
+ .ph{border-radius:12px;font-size:48px}
+ .cd b{font-size:13px}
+ .pr{font-size:16px}
+ .pt2.pt2-premium{gap:9px;margin-top:10px}
+ .pt2-premium .pt2-card{min-height:118px;padding:10px 8px;border-radius:16px}
+ .pt2-premium .pt2-icon{width:52px;height:52px;font-size:30px;border-radius:17px}
+ .pt2-premium .pt2-copy b{font-size:14px}
+ .pt2-premium .pt2-copy small{font-size:10px}
+ .tk{margin-top:9px}
+ .wy{padding:22px;margin-top:34px}
+}
+@media(max-width:390px){#big{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#big .bt i{width:43px;height:43px;font-size:26px}#big .bt h3{font-size:10px}}
+
 </style>
 <button id="asmChatFab" type="button">💬 চ্যাট করুন</button>
 <section id="asmChatBox" aria-label="কাস্টমার চ্যাট">
