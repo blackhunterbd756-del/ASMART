@@ -380,6 +380,22 @@ header{box-shadow:0 8px 24px -18px rgba(10,42,102,.6)}.sr{box-shadow:0 4px 14px 
 .pt2-premium .pt2-arrow{position:absolute;right:10px;top:10px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#168bff,#1455d9);font-size:17px;z-index:3}
 .pt2-premium .clothing .pt2-arrow{background:linear-gradient(135deg,#d946ef,#9333ea)}
 .pt2-premium .pt2-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;z-index:1}
+/* Premium refreshed category icon system */
+.pt2-premium .pt2-card{min-height:174px;isolation:isolate;background:radial-gradient(circle at 50% 0%,#fff 0,#edf6ff 58%,#e2efff 100%);border:1px solid #d8e8ff;box-shadow:0 12px 28px rgba(31,91,170,.14),inset 0 1px 0 #fff}
+.pt2-premium .pt2-card.clothing{background:radial-gradient(circle at 50% 0%,#fff 0,#fff0fa 58%,#f8e4ff 100%);border-color:#efd8fa}
+.pt2-premium .pt2-photo{opacity:.055;filter:saturate(.7);z-index:0}
+.pt2-premium .pt2-icon{width:82px;height:82px;border-radius:26px;font-size:48px;background:linear-gradient(145deg,#fff 0%,#c8e4ff 100%);border:1px solid #b9dcff;box-shadow:0 9px 22px rgba(34,113,214,.2),inset 0 2px 5px #fff;filter:drop-shadow(0 3px 2px #8bbdf455)}
+.pt2-premium .clothing .pt2-icon{background:linear-gradient(145deg,#fff 0%,#f0c9ff 100%);border-color:#e6b9f6;box-shadow:0 9px 22px rgba(190,75,210,.18),inset 0 2px 5px #fff}
+.pt2-premium .pt2-copy b{font-size:18px;color:#10254b}
+.pt2-premium .pt2-copy small{font-size:12px;color:#526783}
+#big{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px;margin:14px 0 26px}
+#big .bt{min-height:118px;border:1px solid #e1eaf7;border-radius:22px;background:linear-gradient(145deg,#fff,#f0f6ff);box-shadow:0 8px 20px rgba(31,75,130,.10),inset 0 1px 0 #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 8px;transition:transform .18s,box-shadow .18s}
+#big .bt i{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;font-style:normal;font-size:37px;background:linear-gradient(145deg,#fff,#cfe6ff);box-shadow:inset 0 2px 5px #fff,0 7px 16px #2f8cff25;border:1px solid #d7e8fb}
+#big .bt h3{font-size:13px;font-weight:800;margin:0;color:#182b49}
+#big .bt.on{border-color:#2f8cff;box-shadow:0 0 0 2px #2f8cff22,0 10px 22px #2f8cff20}
+#big .bt:active{transform:scale(.96)}
+@media(max-width:420px){#big{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#big .bt{min-height:108px;border-radius:18px}#big .bt i{width:58px;height:58px;font-size:34px}}
+
 @media(max-width:420px){.pt2.pt2-premium{gap:10px}.pt2-premium .pt2-card{min-height:145px;padding:14px 8px}.pt2-premium .pt2-icon{width:64px;height:64px;font-size:37px}}
 </style></head><body>
 <div class="top"><div class="w"><span id="tp"></span><a class="tl" id="trk" href="#" target="_blank" rel="noopener">📦 অর্ডার ট্র্যাক</a><span class="soc" id="soc"></span></div></div>
